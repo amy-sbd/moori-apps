@@ -1,0 +1,2677 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>こげぱんのサンドイッチ工房</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="サンドイッチ工房">
+<meta name="theme-color" content="#fffaf0">
+<link rel="apple-touch-icon" href="icon-sandwich.png">
+<!-- GitHub Pages 単体版 2026-12-27: 画像はファイル内に埋め込み済み。記録はこの端末のブラウザ内に保存されます。 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
+        background: #fffaf0;
+        color: #4a2c14;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button { font-family: inherit; cursor: pointer; }
+      button:focus-visible { outline: 3px solid #e8a33d; outline-offset: 2px; }
+
+      header {
+        position: sticky; top: 0; z-index: 20;
+        background: #efdcbc; border-bottom: 3px solid #c9a06c;
+        padding: 6px 12px;
+      }
+      .header-inner { max-width: 560px; margin: 0 auto; display: flex; align-items: center; gap: 8px; }
+      .header-title {
+        flex: 1; min-width: 0; font-weight: 800; font-size: 17px; line-height: 1.25; color: #5d3a1a;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .header-btn {
+        flex-shrink: 0; border: none; border-radius: 999px;
+        background: #8a5a33; color: #fff7e8; font-weight: 800; font-size: 14px;
+        padding: 6px 13px; min-height: 40px; box-shadow: 0 3px 0 #6b4223;
+      }
+      .header-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #6b4223; }
+      @media (max-width: 430px) {
+        .header-title { font-size: 14px; }
+        .header-btn { font-size: 13px; padding: 5px 10px; min-height: 38px; }
+      }
+
+      main { max-width: 560px; margin: 0 auto; padding: 8px 12px 28px; }
+
+      .hero { text-align: center; padding-top: 2px; }
+      .speech {
+        display: inline-block; position: relative;
+        background: #fff; border: 2px solid #f0d9a8; border-radius: 16px;
+        padding: 8px 14px; font-weight: 700; font-size: 15px; line-height: 1.5;
+        color: #7a4a21; max-width: 96%;
+        box-shadow: 0 4px 14px rgba(160, 110, 50, .12);
+      }
+      .speech::after {
+        content: ""; position: absolute; left: 50%; bottom: -10px;
+        width: 16px; height: 16px; background: #fff;
+        border-right: 2px solid #f0d9a8; border-bottom: 2px solid #f0d9a8;
+        transform: translateX(-50%) rotate(45deg);
+      }
+      .character { margin-top: 8px; animation: slump 3.8s ease-in-out infinite; }
+      @keyframes slump { 0%,100% { transform: translateY(0) rotate(-.3deg); } 50% { transform: translateY(-2px) rotate(.3deg); } }
+      @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+      @media (prefers-reduced-motion: reduce) {
+        .character { animation: none; }
+        * { transition: none !important; animation: none !important; }
+      }
+
+      .card {
+        background: #fffdf4; border: 2px solid #f3ddab; border-radius: 22px;
+        padding: 14px; margin-top: 12px;
+        box-shadow: 0 6px 18px rgba(160, 110, 50, .08);
+      }
+      .card h2 { margin: 0 0 8px; text-align: center; font-size: 17px; font-weight: 800; color: #5d3a1a; }
+      .stage-name { text-align: center; font-size: 20px; font-weight: 800; color: #5d3a1a; margin: 2px 0; }
+      .stage-sub { text-align: center; color: #c2540a; font-weight: 800; font-size: 14px; }
+      .today-line { text-align: center; font-size: 15px; color: #7a4a21; margin-top: 8px; line-height: 1.6; }
+      .today-line b { color: #5d3a1a; font-size: 17px; }
+      .bar { height: 14px; border-radius: 999px; background: #fbe7a1; overflow: hidden; margin-top: 10px; }
+      .bar > div { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #e08a1e, #c96a0d); transition: width .5s ease; }
+
+      .big-btn {
+        display: block; width: 100%; border: none; border-radius: 999px;
+        background: linear-gradient(180deg, #f09a2e, #dd7d12); color: #fff;
+        font-weight: 800; font-size: 19px; padding: 14px 16px; min-height: 56px;
+        box-shadow: 0 4px 0 #b25f08; margin-top: 14px;
+      }
+      .big-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #b25f08; }
+      .big-btn:disabled { background: #e5d3ae; color: #a98d5f; box-shadow: 0 4px 0 #cbb483; cursor: default; }
+      .sub-btn {
+        display: block; width: 100%; border: 2px solid #e3c491; border-radius: 999px;
+        background: #fff7e8; color: #8a5a33; font-weight: 800; font-size: 16px;
+        padding: 11px 16px; min-height: 50px; margin-top: 10px;
+      }
+      .sub-btn:active { transform: translateY(1px); }
+      .mixed-btn {
+        display: block; width: 100%; border: 2.5px solid #9dbf7a; border-radius: 18px;
+        background: linear-gradient(180deg, #f4faea, #e7f3d8); color: #3f6b28;
+        padding: 10px 14px 9px; min-height: 56px; margin: 2px 0 10px; text-align: center;
+        box-shadow: 0 3px 0 #b9d98f;
+      }
+      .mixed-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #b9d98f; }
+      .mixed-btn .mixed-title { font-size: 17px; font-weight: 800; line-height: 1.35; }
+      .mixed-btn .mixed-sub { display: block; font-size: 12.5px; font-weight: 700; color: #6b8a52; line-height: 1.45; margin-top: 2px; }
+      .mixed-btn:disabled { background: #f7ead0; border-color: #e3c491; color: #a98d5f; box-shadow: 0 3px 0 #e3c491; cursor: default; }
+      .mixed-btn:disabled .mixed-sub { color: #b8a078; }
+
+      .map-note { text-align: center; font-size: 13px; font-weight: 700; color: #a98d5f; line-height: 1.55; margin: 2px 0 8px; }
+      .stage-map { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 4px; }
+      .stage-chip {
+        border: 2px solid #f3ddab; border-radius: 14px; background: #fff;
+        padding: 7px 10px; font-size: 13px; font-weight: 700; color: #a98d5f; line-height: 1.35;
+        text-align: left; width: 100%; min-height: 48px;
+      }
+      .stage-chip:active { transform: translateY(1px); background: #fff3d6; }
+      .stage-chip .no { font-size: 11px; font-weight: 800; letter-spacing: .03em; }
+      .stage-chip.done { color: #7a4a21; background: #fdf3da; }
+      .stage-chip.now { color: #5d3a1a; border-color: #e8a33d; background: #fff3d6; box-shadow: 0 3px 10px rgba(224,138,30,.18); }
+      .stage-chip .mark { float: right; font-weight: 800; }
+      .stage-chip.done .mark { color: #c97b1e; }
+      .stage-chip.now .mark { color: #dd7d12; }
+
+      .foot { margin-top: 18px; text-align: center; font-size: 12.5px; color: #a98d5f; line-height: 1.7; }
+      .reset-btn {
+        border: none; background: none; color: #b08a54; font-size: 13px; font-weight: 700;
+        text-decoration: underline; padding: 10px 14px; min-height: 40px;
+      }
+      .open-note {
+        margin-top: 14px; text-align: center; font-size: 13px; font-weight: 700;
+        color: #a98d5f; line-height: 1.65;
+      }
+      .record-note { font-size: 14px; font-weight: 700; color: #7a4a21; line-height: 1.7; margin: 8px 0; }
+      .record-label { font-size: 13.5px; font-weight: 800; color: #c2540a; margin: 16px 0 6px; }
+      .code-box {
+        width: 100%; min-height: 84px; border: 2px solid #e3c491; border-radius: 14px;
+        background: #fff; color: #5d3a1a; font-family: monospace; font-size: 12px;
+        line-height: 1.5; padding: 10px; word-break: break-all; resize: vertical;
+      }
+      .code-box:focus-visible { outline: 3px solid #e8a33d; outline-offset: 2px; }
+      .code-status { font-size: 14px; font-weight: 800; color: #3f6b28; line-height: 1.65; margin: 10px 0 0; min-height: 1.65em; }
+
+      /* ---------- クイズ（1画面に収める圧縮レイアウト） ---------- */
+      body.quiz-mode header { height: 48px; padding: 4px 12px; }
+      body.quiz-mode .header-inner { height: 100%; }
+      body.quiz-mode .header-title { font-size: 15px; }
+      body.quiz-mode .header-btn { min-height: 36px; font-size: 13.5px; padding: 4px 12px; }
+      body.quiz-mode main { padding: 6px 10px 16px; }
+      .quiz-bar { flex: 1; height: 7px; border-radius: 999px; background: #fbe7a1; overflow: hidden; margin-top: 5px; }
+      .quiz-bar > div { height: 100%; background: linear-gradient(90deg, #e08a1e, #c96a0d); transition: width .5s ease; }
+      .kind-pill {
+        white-space: nowrap; font-size: 12px; font-weight: 800; border-radius: 999px;
+        padding: 4px 10px; background: #fdf3da; color: #c2540a; border: 2px solid #f3ddab;
+      }
+      .kind-pill.retry { background: #ffe9d6; color: #b84a0a; border-color: #f5c396; }
+      .kind-pill.review { background: #eef6e4; color: #4c7a34; border-color: #cfe3b8; }
+      .kind-pill.mixed { background: #eef6e4; color: #4c7a34; border-color: #9dbf7a; }
+
+      /* ---------- 作業台（積み上がるサンド＋お客さん） ---------- */
+      /* 作業台は画面上部に固定。タイル側をスクロールしても
+         積み上がるサンドイッチとお客さんのコメントが常に見える */
+      .workbench {
+        position: sticky; top: 48px; z-index: 15;
+        margin-top: 0; padding: 6px 8px 7px;
+        border: 2px solid #e9d3a3; border-radius: 18px;
+        background: linear-gradient(180deg, #fff6dd 0%, #fff6dd 76%, #dcb078 76.5%, #cfa15f 100%);
+        box-shadow: 0 6px 18px rgba(160, 110, 50, .14);
+      }
+      .wb-main { display: flex; align-items: flex-end; gap: 6px; }
+      .board-wrap { flex: 1; min-width: 0; text-align: center; }
+      .board-wrap svg { display: block; margin: 0 auto; width: 128px; width: clamp(116px, 22dvh, 136px); max-width: 100%; height: auto; }
+      .board-cap { font-size: 12px; font-weight: 800; color: #7a4a21; line-height: 1.3; padding: 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .board-cap b { color: #c2540a; }
+      .customer {
+        width: 138px; flex-shrink: 0; text-align: center;
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 6px;
+      }
+      .customer img {
+        width: 42px; height: 42px; border-radius: 50%; object-fit: cover;
+        border: 2.5px solid #fff; box-shadow: 0 3px 10px rgba(160,110,50,.28);
+        background: #fff; animation: bob 3.4s ease-in-out infinite;
+      }
+      .customer.hop img { animation: hop .55s ease; }
+      @keyframes hop { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-9px); } 70% { transform: translateY(1px); } }
+      .customer-name {
+        display: inline-block; background: #8a5a33; color: #fff7e8;
+        font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 1px 10px; line-height: 1.5;
+      }
+      .cat-bubble {
+        flex-basis: 100%;
+        position: relative; background: #fff; border: 2px solid #f0d9a8; border-radius: 13px;
+        padding: 4px 6px; font-size: 12.5px; font-weight: 800; color: #7a4a21; line-height: 1.4;
+        min-height: 38px; display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 3px 10px rgba(160,110,50,.12); margin-bottom: 7px;
+      }
+      .cat-bubble::after {
+        content: ""; position: absolute; left: 50%; bottom: -8px; width: 12px; height: 12px;
+        background: #fff; border-right: 2px solid #f0d9a8; border-bottom: 2px solid #f0d9a8;
+        transform: translateX(-50%) rotate(45deg);
+      }
+      .cat-bubble.pop { animation: bubblePop .4s ease; }
+      @keyframes bubblePop { 0% { transform: scale(.88); } 60% { transform: scale(1.05); } 100% { transform: scale(1); } }
+      .layer-drop { animation: layerDrop .55s cubic-bezier(.25,1.5,.4,1); transform-box: fill-box; transform-origin: center; }
+      @keyframes layerDrop {
+        0% { transform: translateY(-54px); opacity: 0; }
+        55% { transform: translateY(3px); opacity: 1; }
+        78% { transform: translateY(-2px); }
+        100% { transform: translateY(0); opacity: 1; }
+      }
+      .top-press { animation: topPress .75s ease; transform-box: fill-box; transform-origin: 50% 100%; }
+      @keyframes topPress {
+        0% { transform: translateY(-58px); opacity: 0; }
+        50% { transform: translateY(3px) scaleY(.9); opacity: 1; }
+        75% { transform: translateY(-1px) scaleY(1.03); }
+        100% { transform: translateY(0) scaleY(1); }
+      }
+      .wobble { animation: wobble .45s ease; }
+      @keyframes wobble {
+        0%,100% { transform: rotate(0); } 25% { transform: rotate(-1.7deg); }
+        55% { transform: rotate(1.4deg); } 80% { transform: rotate(-.7deg); }
+      }
+
+      /* ---------- 注文票 ---------- */
+      .ticket {
+        position: relative; margin: 12px 2px 0; transform: rotate(-.6deg);
+        background: linear-gradient(180deg, #fffef9, #fff8e8);
+        border: 2px solid #ecd3a0; border-radius: 6px 6px 14px 14px;
+        padding: 7px 12px 8px;
+        box-shadow: 0 5px 14px rgba(160,110,50,.14);
+      }
+      .ticket::before {
+        content: ""; position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+        width: 15px; height: 15px; border-radius: 50%;
+        background: radial-gradient(circle at 35% 32%, #ff9d8a, #d94f30 70%);
+        box-shadow: 0 2px 4px rgba(120,50,20,.4);
+      }
+      .ticket-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .ticket-title { font-size: 13px; font-weight: 800; color: #c2540a; letter-spacing: .14em; }
+      .ticket-title .no { letter-spacing: 0; color: #a98d5f; font-size: 12px; }
+      .jp-text { text-align: center; font-size: 21px; font-weight: 800; color: #4a2c14; margin: 2px 0 0; line-height: 1.35; }
+      .hint-line {
+        display: none; text-align: center; margin: 6px auto 0; max-width: 98%;
+        background: #fff3d6; border: 2px dashed #e8a33d; border-radius: 12px;
+        padding: 4px 9px; font-size: 13px; font-weight: 700; color: #8a5a10; line-height: 1.45;
+      }
+      .hint-line.show { display: block; }
+
+      .plate {
+        min-height: 58px; border: 3px solid #e9d3a3; border-radius: 16px; margin-top: 8px;
+        background: linear-gradient(180deg, #fffef9, #fdf6e0);
+        padding: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start;
+      }
+      .plate.empty::after {
+        content: "タイルをタップして、順番に並べてね";
+        color: #c4a878; font-weight: 700; font-size: 13.5px; margin: auto;
+      }
+      .tray-note {
+        margin-top: 7px; text-align: center; font-size: 12.5px; font-weight: 800;
+        color: #b84a0a; line-height: 1.35;
+      }
+      .tray {
+        margin-top: 4px; padding: 6px; border-radius: 16px; background: #f7ead0;
+        display: flex; flex-wrap: wrap; gap: 6px; min-height: 52px; align-content: flex-start;
+      }
+      .tile {
+        border: 2.5px solid #c9a06c; border-radius: 12px; background: #fffdf4;
+        color: #5d3a1a; font-weight: 800; font-size: 17px; line-height: 1.15;
+        padding: 7px 11px; min-height: 40px; min-width: 40px;
+        box-shadow: 0 3px 0 #c9a06c;
+      }
+      .tile:active { transform: translateY(2px); box-shadow: 0 1px 0 #c9a06c; }
+      .tile.placed { background: #ffe9bd; border-color: #e0a44a; box-shadow: 0 3px 0 #e0a44a; }
+      .tile.glow { animation: glowPulse 1s ease-in-out infinite; border-color: #dd7d12; }
+      @keyframes glowPulse {
+        0%,100% { box-shadow: 0 3px 0 #dd7d12, 0 0 0 0 rgba(240,154,46,.55); }
+        50% { box-shadow: 0 3px 0 #dd7d12, 0 0 0 7px rgba(240,154,46,0); }
+      }
+      .tile.shake { animation: shake .4s ease; }
+      @keyframes shake {
+        0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); }
+        55% { transform: translateX(4px); } 80% { transform: translateX(-2px); }
+      }
+
+      .quiz-actions { display: flex; gap: 9px; margin-top: 8px; }
+      .quiz-actions .big-btn { margin-top: 0; flex: 1.6; min-height: 48px; padding: 10px 14px; font-size: 18px; }
+      .quiz-actions .sub-btn { margin-top: 0; flex: 1; min-height: 48px; padding: 9px 12px; }
+      .mini-row { display: flex; justify-content: space-between; align-items: center; margin-top: 0; }
+      .mini-btn {
+        border: none; background: none; color: #a98d5f; font-weight: 800; font-size: 13px;
+        padding: 4px 10px; min-height: 32px;
+      }
+
+      .feedback {
+        margin-top: 9px; border-radius: 16px; padding: 9px 11px; text-align: center;
+        font-weight: 800; font-size: 16px; line-height: 1.45;
+      }
+      .feedback.good { background: #eef6e4; border: 2px solid #b9d98f; color: #3f6b28; }
+      .feedback.retry { background: #fff3d6; border: 2px solid #f0cf8a; color: #8a5a10; }
+      .feedback .en-answer { display: block; font-size: 20px; color: #4a2c14; margin-top: 2px; }
+      .feedback .sub { display: block; font-size: 13px; font-weight: 700; margin-top: 2px; }
+      .speak-btn {
+        border: 2px solid #b9d98f; background: #fff; color: #3f6b28; border-radius: 999px;
+        font-weight: 800; font-size: 14.5px; padding: 6px 16px; min-height: 40px; margin-top: 7px;
+      }
+      .feedback.retry .speak-btn { border-color: #f0cf8a; color: #8a5a10; }
+
+      /* ---------- お客さん行・スタンプ・完成シーン ---------- */
+      .customer-row {
+        display: flex; align-items: center; gap: 10px; text-align: left;
+        background: #fff7e8; border: 2px solid #f3ddab; border-radius: 16px;
+        padding: 7px 12px 7px 8px; margin-top: 11px;
+        font-size: 13.5px; font-weight: 700; color: #7a4a21; line-height: 1.5;
+      }
+      .customer-row img {
+        width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+        border: 2px solid #fff; box-shadow: 0 2px 8px rgba(160,110,50,.25); background: #fff;
+      }
+      .customer-row b { color: #5d3a1a; font-size: 14.5px; }
+      .stamp-wrap { position: relative; }
+      .stamp {
+        position: absolute; right: 6px; top: 2px; z-index: 2;
+        border: 3px solid #c2540a; outline: 1.5px solid #c2540a; outline-offset: 2.5px;
+        color: #c2540a; background: rgba(255,253,244,.72);
+        border-radius: 10px; padding: 3px 11px;
+        font-size: 16px; font-weight: 800; letter-spacing: .12em; line-height: 1.4;
+        transform: rotate(-12deg); pointer-events: none;
+        animation: stampIn .45s .4s cubic-bezier(.2,1.8,.4,1) both;
+      }
+      @keyframes stampIn {
+        0% { transform: scale(1.9) rotate(-26deg); opacity: 0; }
+        100% { transform: scale(1) rotate(-12deg); opacity: 1; }
+      }
+      .stamp.mini {
+        right: 5px; top: 5px; font-size: 10.5px; padding: 1px 7px;
+        border-width: 2px; outline-offset: 1.5px; animation: none;
+      }
+      .finish-scene { position: relative; text-align: center; margin-top: 4px; }
+      .finish-scene svg { max-width: 100%; height: auto; }
+      .thanks-row {
+        display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 8px;
+        font-size: 15px; font-weight: 800; color: #7a4a21; line-height: 1.5; text-align: left;
+      }
+      .thanks-row img {
+        width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+        border: 2.5px solid #fff; box-shadow: 0 3px 10px rgba(160,110,50,.28); background: #fff;
+      }
+
+      /* ---------- イントロ / 完成 / コレクション ---------- */
+      .example-box {
+        position: relative;
+        background: #fff; border: 2px solid #f3ddab; border-radius: 18px;
+        padding: 17px 12px 12px; text-align: center; margin-top: 16px;
+      }
+      .box-tag {
+        position: absolute; top: -11px; left: 14px;
+        border-radius: 999px; padding: 2px 11px;
+        font-size: 12.5px; font-weight: 800; line-height: 1.5; letter-spacing: .03em;
+        white-space: nowrap;
+      }
+      .example-tag { background: #8a5a33; color: #fff7e8; box-shadow: 0 2px 0 #6b4223; }
+      .hint-tag { background: #dd7d12; color: #fff; box-shadow: 0 2px 0 #b25f08; }
+      .example-box .ex-jp { font-size: 16px; font-weight: 700; color: #7a4a21; }
+      .example-box .ex-en { font-size: 23px; font-weight: 800; color: #4a2c14; margin-top: 4px; line-height: 1.4; }
+      .example-box .ex-en .verb { color: #dd7d12; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+      .hint-big {
+        position: relative;
+        text-align: center; font-size: 16.5px; font-weight: 800; color: #c2540a;
+        background: #fff3d6; border: 2px dashed #e8a33d; border-radius: 14px;
+        padding: 15px 12px 10px; margin-top: 17px; line-height: 1.55;
+      }
+      /* ---------- 対比（肯定文／疑問文／否定文） ---------- */
+      .contrast-box {
+        position: relative; background: #fff; border: 2px solid #f3ddab; border-radius: 18px;
+        padding: 16px 10px 10px; margin-top: 17px; text-align: center;
+      }
+      .contrast-line { font-size: 19px; font-weight: 800; color: #4a2c14; line-height: 1.55; white-space: nowrap; }
+      .contrast-line .hl { color: #dd7d12; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+      .contrast-line .hl-base { color: #4c7a34; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+      .contrast-cap { font-size: 14px; font-weight: 700; color: #7a4a21; line-height: 1.6; margin-top: 7px; }
+      .contrast-cap b { color: #c2540a; }
+      .spell-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+      .spell-item {
+        background: #fff7e8; border: 2px solid #f3ddab; border-radius: 12px;
+        padding: 6px 6px 5px; font-size: 15px; font-weight: 800; color: #5d3a1a; line-height: 1.4;
+      }
+      .spell-item .to { color: #dd7d12; }
+      .spell-item small { display: block; font-size: 11.5px; font-weight: 700; color: #a98d5f; line-height: 1.4; }
+      .intro-note { text-align: center; font-size: 13.5px; font-weight: 700; color: #a98d5f; line-height: 1.6; margin-top: 10px; }
+      @media (max-width: 380px) { .contrast-line { font-size: 17px; } }
+      .finish-name { text-align: center; font-size: 23px; font-weight: 800; color: #5d3a1a; margin: 6px 0 2px; line-height: 1.4; }
+      .finish-sub { text-align: center; font-size: 15px; font-weight: 700; color: #7a4a21; line-height: 1.65; }
+      .finish-sandwich { text-align: center; margin-top: 6px; }
+      .advance-box {
+        margin-top: 12px; border-radius: 16px; padding: 11px 12px; text-align: center;
+        font-weight: 800; font-size: 15.5px; line-height: 1.6;
+      }
+      .advance-box.up { background: #eef6e4; border: 2px solid #b9d98f; color: #3f6b28; }
+      .advance-box.stay { background: #fff7e8; border: 2px solid #f3ddab; color: #8a5a33; }
+
+      .collection-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+      .collection-item {
+        position: relative;
+        background: #fffdf4; border: 2px solid #f3ddab; border-radius: 18px;
+        padding: 10px 8px; text-align: center;
+      }
+      .collection-item .c-name { font-weight: 800; font-size: 14.5px; color: #5d3a1a; line-height: 1.4; margin-top: 4px; }
+      .collection-item .c-meta { font-size: 12px; font-weight: 700; color: #a98d5f; margin-top: 2px; line-height: 1.5; }
+      .empty-note { text-align: center; color: #a98d5f; font-weight: 700; font-size: 15px; line-height: 1.8; padding: 26px 10px; }
+
+      .overlay {
+        position: fixed; inset: 0; background: rgba(74,44,20,.45); z-index: 50;
+        display: flex; align-items: center; justify-content: center; padding: 20px;
+      }
+      .modal {
+        background: #fffdf4; border-radius: 22px; border: 2px solid #f3ddab;
+        padding: 20px 18px; max-width: 380px; width: 100%; text-align: center;
+        font-weight: 700; color: #5d3a1a; line-height: 1.7; font-size: 15.5px;
+      }
+      .modal .big-btn, .modal .sub-btn { font-size: 16.5px; min-height: 52px; }
+      .danger-btn {
+        display: block; width: 100%; border: none; border-radius: 999px;
+        background: #c2540a; color: #fff; font-weight: 800; font-size: 16.5px;
+        padding: 12px 16px; min-height: 52px; margin-top: 14px; box-shadow: 0 4px 0 #8f3d06;
+      }
+      #toast {
+        position: fixed; left: 50%; bottom: calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform: translateX(-50%) translateY(16px); opacity: 0; pointer-events: none;
+        background: #5d3a1a; color: #fff7e8; font-weight: 800; font-size: 14px;
+        border-radius: 999px; padding: 10px 18px; z-index: 60; transition: all .3s ease;
+        max-width: 92vw; text-align: center;
+      }
+      #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <div class="header-title">こげぱんのサンドイッチ工房</div>
+        <button class="header-btn" id="headerBtn" type="button">コレクション</button>
+      </div>
+    </header>
+    <main id="app"></main>
+    <div id="modalRoot"></div>
+    <div id="toast" role="status"></div>
+    <script>
+      "use strict";
+      /* ================= データ =================
+         各文: [日本語, "単語 タイル ... .", 動詞タイルの位置]
+         句読点（. ?）もタイルにする */
+      var STAGES = [
+        {
+          name: "be動詞の文",
+          hint: "主語の次は be動詞（am / are / is）だよ",
+          example: ["彼は私の友達です。", "He is my friend .", 1],
+          sentences: [
+            ["私は学生です。", "I am a student .", 1],
+            ["あなたは私の友達です。", "You are my friend .", 1],
+            ["彼女は先生です。", "She is a teacher .", 1],
+            ["彼は親切です。", "He is kind .", 1],
+            ["私たちはうれしいです。", "We are happy .", 1],
+            ["彼らは学生です。", "They are students .", 1],
+            ["これは私の本です。", "This is my book .", 1],
+            ["あれは猫です。", "That is a cat .", 1],
+            ["私は12歳です。", "I am twelve years old .", 1],
+            ["私の名前は美織です。", "My name is Miori .", 2],
+            ["彼女は日本出身です。", "She is from Japan .", 1],
+            ["彼は歌が上手です。", "He is a good singer .", 1],
+            ["私たちは公園にいます。", "We are in the park .", 1],
+            ["あなたは料理が上手です。", "You are a good cook .", 1],
+            ["今日は晴れです。", "It is sunny today .", 1],
+            ["彼らは私の友達です。", "They are my friends .", 1]
+          ]
+        },
+        {
+          name: "be動詞の疑問文・否定文",
+          hint: "疑問文は be動詞が先頭。否定文は be動詞の次に not だよ",
+          example: ["あなたは忙しいですか。", "Are you busy ?", 0],
+          sentences: [
+            ["あなたは学生ですか。", "Are you a student ?", 0],
+            ["彼女はあなたの姉ですか。", "Is she your sister ?", 0],
+            ["これはあなたのペンですか。", "Is this your pen ?", 0],
+            ["彼らはうれしいですか。", "Are they happy ?", 0],
+            ["彼は先生ですか。", "Is he a teacher ?", 0],
+            ["私はおなかがすいていません。", "I am not hungry .", 1],
+            ["彼女は私の姉ではありません。", "She is not my sister .", 1],
+            ["私たちは忙しくありません。", "We are not busy .", 1],
+            ["彼は学生ではありません。", "He is not a student .", 1],
+            ["あなたは日本出身ですか。", "Are you from Japan ?", 0],
+            ["今日は寒いですか。", "Is it cold today ?", 0],
+            ["彼らは私の友達ではありません。", "They are not my friends .", 1],
+            ["あなたは遅れていません。", "You are not late .", 1],
+            ["あれはあなたのバッグですか。", "Is that your bag ?", 0],
+            ["彼女は親切ですか。", "Is she kind ?", 0],
+            ["私は忙しくありません。", "I am not busy .", 1]
+          ]
+        },
+        {
+          name: "一般動詞の文",
+          hint: "主語の次は動詞（play / like など）だよ",
+          example: ["私は音楽が好きです。", "I like music .", 1],
+          sentences: [
+            ["私はサッカーをします。", "I play soccer .", 1],
+            ["あなたは音楽が好きです。", "You like music .", 1],
+            ["私たちは英語を勉強します。", "We study English .", 1],
+            ["彼らはテニスをします。", "They play tennis .", 1],
+            ["私は朝ごはんを食べます。", "I eat breakfast .", 1],
+            ["あなたは英語を話します。", "You speak English .", 1],
+            ["私たちはテレビを見ます。", "We watch TV .", 1],
+            ["私は本を読みます。", "I read books .", 1],
+            ["彼らは歌を歌います。", "They sing songs .", 1],
+            ["私は猫が好きです。", "I like cats .", 1],
+            ["私たちはピアノを弾きます。", "We play the piano .", 1],
+            ["あなたは夕ごはんを作ります。", "You cook dinner .", 1],
+            ["私は牛乳を飲みます。", "I drink milk .", 1],
+            ["彼らは数学を勉強します。", "They study math .", 1],
+            ["私たちは夏が好きです。", "We like summer .", 1],
+            ["私は学校へ歩いて行きます。", "I walk to school .", 1]
+          ]
+        },
+        {
+          name: "三単現（he / she ＋ 動詞s）",
+          hint: "he / she の文は動詞に s。study→studies、watch→watches、have→has だよ",
+          example: ["彼女は上手に泳ぎます。", "She swims well .", 1],
+          sentences: [
+            ["彼女はサッカーをします。", "She plays soccer .", 1],
+            ["彼は音楽が好きです。", "He likes music .", 1],
+            ["彼女は英語を勉強します。", "She studies English .", 1],
+            ["彼はテレビを見ます。", "He watches TV .", 1],
+            ["彼女は本を読みます。", "She reads books .", 1],
+            ["彼は上手に歌います。", "He sings well .", 1],
+            ["彼女は夕ごはんを作ります。", "She cooks dinner .", 1],
+            ["彼はピアノを弾きます。", "He plays the piano .", 1],
+            ["彼女は猫が好きです。", "She likes cats .", 1],
+            ["彼は牛乳を飲みます。", "He drinks milk .", 1],
+            ["彼女は英語を教えます。", "She teaches English .", 1],
+            ["彼は速く走ります。", "He runs fast .", 1],
+            ["彼女は日本語を話します。", "She speaks Japanese .", 1],
+            ["彼は昼ごはんを食べます。", "He eats lunch .", 1],
+            ["私の姉は犬が好きです。", "My sister likes dogs .", 2],
+            ["彼は学校へ歩いて行きます。", "He walks to school .", 1],
+            ["彼は本を持っています。", "He has a book .", 1],
+            ["彼女は猫を飼っています。", "She has a cat .", 1],
+            ["彼女は学校へ行きます。", "She goes to school .", 1],
+            ["彼は皿を洗います。", "He washes dishes .", 1],
+            ["彼は自転車を直します。", "He fixes bikes .", 1],
+            ["彼女は一生懸命がんばります。", "She tries hard .", 1],
+            ["彼は数学を勉強します。", "He studies math .", 1],
+            ["彼女は重いバッグを持っています。", "She carries a heavy bag .", 1],
+            ["彼女は早く起きます。", "She gets up early .", 1],
+            ["彼女はピアノを練習します。", "She practices the piano .", 1],
+            ["彼女は手紙を書きます。", "She writes letters .", 1],
+            ["彼は上手に泳ぎます。", "He swims well .", 1]
+          ]
+        },
+        {
+          name: "一般動詞の疑問文・否定文",
+          hint: "he / she は does ＋ 動詞の原形。s は does に引っ越し済みだよ",
+          example: ["彼はサッカーが好きですか。", "Does he like soccer ?", 2],
+          sentences: [
+            ["あなたはサッカーが好きですか。", "Do you like soccer ?", 2],
+            ["あなたはテニスをしますか。", "Do you play tennis ?", 2],
+            ["彼女は音楽が好きですか。", "Does she like music ?", 2],
+            ["彼はサッカーをしますか。", "Does he play soccer ?", 2],
+            ["私は魚が好きではありません。", "I do not like fish .", 3],
+            ["彼女は犬が好きではありません。", "She does not like dogs .", 3],
+            ["彼らは英語を勉強しますか。", "Do they study English ?", 2],
+            ["彼女は英語を話しますか。", "Does she speak English ?", 2],
+            ["私たちはテレビを見ません。", "We do not watch TV .", 3],
+            ["彼は肉を食べません。", "He does not eat meat .", 3],
+            ["あなたは夕ごはんを作りますか。", "Do you cook dinner ?", 2],
+            ["彼は本を読みますか。", "Does he read books ?", 2],
+            ["私はコーヒーを飲みません。", "I do not drink coffee .", 3],
+            ["あなたは夏が好きですか。", "Do you like summer ?", 2],
+            ["彼女はテニスをしません。", "She does not play tennis .", 3],
+            ["彼はピアノを弾きますか。", "Does he play the piano ?", 2],
+            ["彼は本を持っていますか。", "Does he have a book ?", 2],
+            ["彼女は学校へ行きますか。", "Does she go to school ?", 2],
+            ["彼は英語を勉強しますか。", "Does he study English ?", 2],
+            ["彼女は上手に泳ぎますか。", "Does she swim well ?", 2],
+            ["彼女は皿を洗いません。", "She does not wash dishes .", 3],
+            ["彼は早く起きません。", "He does not get up early .", 3],
+            ["彼女は英語を勉強しません。", "She does not study English .", 3],
+            ["あなたは本を持っていますか。", "Do you have a book ?", 2],
+            ["彼らは学校へ行きますか。", "Do they go to school ?", 2],
+            ["彼らはテニスをしません。", "They do not play tennis .", 3]
+          ]
+        },
+        {
+          name: "can の文",
+          hint: "can の次は動詞のもとの形だよ",
+          example: ["私は上手に踊れます。", "I can dance well .", 2],
+          sentences: [
+            ["私は泳げます。", "I can swim .", 2],
+            ["彼女は上手に歌えます。", "She can sing well .", 2],
+            ["彼はサッカーができます。", "He can play soccer .", 2],
+            ["私たちは英語を話せます。", "We can speak English .", 2],
+            ["あなたは泳げますか。", "Can you swim ?", 2],
+            ["彼女は料理ができますか。", "Can she cook ?", 2],
+            ["私は速く走れません。", "I cannot run fast .", 2],
+            ["彼は日本語を話せません。", "He cannot speak Japanese .", 2],
+            ["彼らはピアノを弾けます。", "They can play the piano .", 2],
+            ["あなたならできます。", "You can do it .", 2],
+            ["彼は英語を読めますか。", "Can he read English ?", 2],
+            ["彼女は踊れます。", "She can dance .", 2],
+            ["私たちは今日行けません。", "We cannot go today .", 2],
+            ["私はサンドイッチを作れます。", "I can make sandwiches .", 2],
+            ["私を手伝ってくれますか。", "Can you help me ?", 2],
+            ["彼は上手に泳げます。", "He can swim well .", 2]
+          ]
+        },
+        {
+          name: "現在進行形（〜している）",
+          hint: "be動詞 ＋ 動詞ing で「〜している」だよ",
+          example: ["彼は寝ています。", "He is sleeping .", 2],
+          sentences: [
+            ["私は英語を勉強しています。", "I am studying English .", 2],
+            ["彼女は夕ごはんを作っています。", "She is cooking dinner .", 2],
+            ["彼はサッカーをしています。", "He is playing soccer .", 2],
+            ["私たちはテレビを見ています。", "We are watching TV .", 2],
+            ["彼らは歌っています。", "They are singing .", 2],
+            ["彼女は寝ていますか。", "Is she sleeping ?", 2],
+            ["あなたは勉強していますか。", "Are you studying ?", 2],
+            ["私は寝ていません。", "I am not sleeping .", 3],
+            ["彼は本を読んでいます。", "He is reading a book .", 2],
+            ["彼女は公園を走っています。", "She is running in the park .", 2],
+            ["私たちはサンドイッチを作っています。", "We are making sandwiches .", 2],
+            ["雨が降っています。", "It is raining .", 2],
+            ["彼らはテニスをしていますか。", "Are they playing tennis ?", 2],
+            ["彼はテレビを見ていません。", "He is not watching TV .", 3],
+            ["彼女は踊っています。", "She is dancing .", 2],
+            ["私は音楽を聞いています。", "I am listening to music .", 2]
+          ]
+        },
+        {
+          name: "過去形の文",
+          hint: "過去の文は動詞が過去形（played / went など）だよ",
+          example: ["私は昨日忙しかったです。", "I was busy yesterday .", 1],
+          sentences: [
+            ["私は昨日サッカーをしました。", "I played soccer yesterday .", 1],
+            ["彼女は夕ごはんを作りました。", "She cooked dinner .", 1],
+            ["彼は昨夜テレビを見ました。", "He watched TV last night .", 1],
+            ["私たちは英語を勉強しました。", "We studied English .", 1],
+            ["彼らはテニスをしました。", "They played tennis .", 1],
+            ["私は朝ごはんを食べました。", "I ate breakfast .", 1],
+            ["彼女は学校へ行きました。", "She went to school .", 1],
+            ["彼は本を読みました。", "He read a book .", 1],
+            ["私たちは猫を見ました。", "We saw a cat .", 1],
+            ["私はうれしかったです。", "I was happy .", 1],
+            ["彼女は昨日忙しかったです。", "She was busy yesterday .", 1],
+            ["彼らは公園にいました。", "They were in the park .", 1],
+            ["あなたはサッカーをしましたか。", "Did you play soccer ?", 2],
+            ["私はテレビを見ませんでした。", "I did not watch TV .", 3],
+            ["彼は私の家に来ました。", "He came to my house .", 1],
+            ["私たちはサンドイッチを作りました。", "We made sandwiches .", 1]
+          ]
+        },
+        {
+          name: "未来の文（will / be going to）",
+          hint: "will ＋ 動詞、be going to ＋ 動詞で「〜するつもり」だよ",
+          example: ["私たちは明日泳ぎます。", "We will swim tomorrow .", 2],
+          sentences: [
+            ["私は明日勉強します。", "I will study tomorrow .", 2],
+            ["彼女は明日来ます。", "She will come tomorrow .", 2],
+            ["私たちはサッカーをします。", "We will play soccer .", 2],
+            ["彼はあなたを手伝います。", "He will help you .", 2],
+            ["私は泳ぐつもりです。", "I am going to swim .", 4],
+            ["彼女は夕ごはんを作るつもりです。", "She is going to cook dinner .", 4],
+            ["彼らは京都を訪れるつもりです。", "They are going to visit Kyoto .", 4],
+            ["私を手伝ってくれますか。", "Will you help me ?", 2],
+            ["私は今日行きません。", "I will not go today .", 3],
+            ["私たちはサンドイッチを作るつもりです。", "We are going to make sandwiches .", 4],
+            ["彼はテニスをするつもりです。", "He is going to play tennis .", 4],
+            ["彼女は歌を歌います。", "She will sing a song .", 2],
+            ["私は本を読むつもりです。", "I am going to read a book .", 4],
+            ["彼女は明日来ますか。", "Will she come tomorrow ?", 2],
+            ["彼らは日本を訪れます。", "They will visit Japan .", 2],
+            ["私は明日早く起きます。", "I will get up early tomorrow .", 2]
+          ]
+        }
+      ];
+
+      var INGREDIENTS = [
+        { id: "egg",      name: "たまご",   color: "#f7c948", dark: "#d9a41f" },
+        { id: "tomato",   name: "トマト",   color: "#e4572e", dark: "#c2431f" },
+        { id: "lettuce",  name: "レタス",   color: "#8fbf6a", dark: "#6da34c" },
+        { id: "cheese",   name: "チーズ",   color: "#f2a541", dark: "#d98a26" },
+        { id: "ham",      name: "ハム",     color: "#efa8b8", dark: "#dd7f95" },
+        { id: "cucumber", name: "きゅうり", color: "#b5d99c", dark: "#8fbd72" },
+        { id: "tuna",     name: "ツナ",     color: "#a8c8d8", dark: "#7fa8bc" },
+        { id: "avocado",  name: "アボカド", color: "#6a9a5b", dark: "#4f7a42" }
+      ];
+      function ingredientById(id) {
+        for (var i = 0; i < INGREDIENTS.length; i++) if (INGREDIENTS[i].id === id) return INGREDIENTS[i];
+        return INGREDIENTS[0];
+      }
+      /* 具材は彩りのよい順に積む。開始位置は日替わりで、完成サンドの名前も日ごとに変わる */
+      var LAYER_ORDER = ["lettuce", "tomato", "egg", "ham", "cheese", "cucumber", "avocado", "tuna"];
+      function layerForPosition(pos, dateStr2) {
+        var h = 0;
+        for (var i = 0; i < dateStr2.length; i++) h = (h * 31 + dateStr2.charCodeAt(i)) >>> 0;
+        return LAYER_ORDER[(h % LAYER_ORDER.length + pos) % LAYER_ORDER.length];
+      }
+
+      /* ================= お客さん（日替わり） =================
+         レオン: 慎重・控えめ、口調「〜にゃ」。コッタ: 明るく積極的、口調「〜ですにゃ」 */
+      var CUSTOMERS = {
+        leon: {
+          id: "leon", name: "レオン", img: "data:image/webp;base64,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",
+          waiting: ["……楽しみにしてるにゃ", "いいにおいがしてきたにゃ", "ゆっくりでいいにゃ", "……わくわくするにゃ"],
+          correct: ["……きれいにのったにゃ", "いい並びにゃ", "……おいしそうにゃ", "やったにゃ"],
+          wrong: "……ゆっくりでいいにゃ",
+          shown: "次はできるにゃ",
+          lastOne: "あと1枚にゃ…！",
+          complete: "……できたにゃ！",
+          thanks: "ありがとうにゃ。いただきますにゃ"
+        },
+        kotta: {
+          id: "kotta", name: "コッタ", img: "data:image/webp;base64,UklGRlJRAABXRUJQVlA4IEZRAADQUQGdASq4AbgBPlUokEajoiGoJVEqsQAKiWVu329+hYxO5vrp7No4+S/H+MR/f7e+4vPf9n77X/e9aX9h9RL+xeXB+1Xv0/ej1Y/ux6yv5Z+9z/H+oj/oep7/eT2DP279Zj/2ez7/cv/H6WX//9gD0AP//rRrO+7lNKceNTX5/+o8k7M3gF+6+BRAR+l/4nzsfwPOz+G/23sBfr546/hv0A/6F/lfSK0U/Y3sLf0Hz8faZ6Pv7plXBBzLQNwZvtq/0s1ibPrKSUZIigMHNoQ2enTdljSXf//c7lxKr46NvuiM034BAVlw2mFJsZ7nGdcCYRzFpEiPMLgNeVqqjhQDmWgbWFr/+WlImzbxhnuY5MSiHuQNxJxWho98HMP6pKLxaE/Y4fZ5vE30EIJW9Dm0IbPTpuxi2MyfR2pqFWGI363Z3Y9Bf/+vZh9y0Cw47v7UMNETswHf5ezcS3Z1J1l/LAztz2yPIPsMe0wW3Zj2OToLgloG4OYpWjW0/VgOH2KceE95Advol+PWq/UYEs60x26dUvQsqRvuK4OGZyrwJufYKpY/2LObD96pJZReaDr1AUk80iP57MhLljknjZEzh/URU0j+mBkmshO9cmq7AMmuMZ8oHmWgV51QXMWbHCbI64T/XUa4fnXm9j1RjWu3FowX8NP6St7ZrFlyxy1Q0vq7Ph5Yddr/Z/M+iyB74JO/+Eu2Y8c0vs+Gp6k1HVizewZMWgCaGXNJHZxQ2eX4FIX2mUwr8aHltKPhWfD4qDcnxxq4PfKUrIKvaClc8UOGqIbOxoqM6FGzPHmrf0uSJ4q6L+3vuIb9b8f2NrgQEsxcBpn/JUkoK0oD9YV3IqubUaKBkkCo61k4wlIIHiGLub0UOVVMNIGjbQeqMo0p50gyYE/w6aOHmpF/916CUAc8JLiKRtC2Xg2UzPkkTBMkfNhXVvipKHm6mj0GwOi3fb4Drqsm5vDqHS7aUhIDJQqhfNHoR/yDRt/BAtA6QaHsvNo80ZV80YPZKrm2IrMKlEVI0uBJ1cVdEBpWTJ9QVn8znQIYY4Nxi8wlS0Y4ZHqzJQyoT705hB696mWG0svLGHE3k6FSwAk6mSyB7FwkK3pIvMVCyd4oe0hNgg2rimGSCG+hVL/rA4K1og4akkE2XgjxU1sYmg3817IunNopx3LR8w/cFnE76d5c2BPf8C7TwZ387szHFiD6b+Dj8RcU29Smh8lafHyINurF/ukVN5rDXX2ymFkS0zSVI8uuL3Pfr1jj4hE91gYndL5dgUvdZWRMdWDgGfPB1s/XNsOSnQJao6CxNrecqOyKIQdn/gBVEWgI92pSfXdJsV5+uTC/lVSkpU2EPO3cQDF6wIT/58eZDgeKreAY55MU7UMheV0iyAFNQDz5HJGecAD8gY5AATUVNJE1Pz4tFtyYHDOvPJzJEms3g4hQsHexUTp8m9+nazrSAyChwTx/x5wkksTvaP772ff9UPxaj8FKmSK8qQZXnsEQsNZ6JUclhN+HdVDhtmRWWHzqTVoX4AMBEVzBog7ahksZZ+zqs7kuhEPqdnzwNtDu/wq5PlBUmyPwcuRgdJjPuqUaUIU8b08Iq0Xqr+aHV1ivgggW87tM6P14VU3vFEC0BTnWZSf6RrFf6akq7PaimzF9jeKPYXQk9K04LPupkJBcJnzFJiuZcO/U1AL7hkjEnJVhzuY8QCINKq/e96SDj6snJxScc/TscCvjTnSZypBIz8erb2DNGaqZAegNm+4YwF+PQsuOOfkKA8avGq0tz8K9+iB+3bsWp2mCrHnrpADWA8VqTc53EawTUXPXjfImDNsZGb3u3tS+xzqHAqGbQxyZl1d5A62gM38tNwgIAkpkgSH3C9yZ6l3WfjycLn6QyEh5K1RvllP/S92PanNIMVD5F4JQPaD+rScT+7mUN7SMOsdCHXbh1d3zAw1KaP4pEN9sMziJpJby9jO/75Jpdy/CbSjFzd9TSui4CjiYXfHFFIXVBZRnAj1zFWNHA74SSa79Tnw9IwkMgc3jbcaIB7OeAAqISP4HRovxce7wIGTZtQdxvfCR7oytcWCWz6xP2/XspxoilAVo13qeZmjw6fAUG9gUk/IjNqC4c3ihyij6z3LUzJCuU+TkjWY22Y4BK+mKEeHUi8LRG87BrFRcbIf/JecUpN2L0/w01gkQPmZsScyr9eJ8MckAHgHj9R7gd5s9r+2Ftu81bv7b7pHWzGrwnZ1S7HzvsMhR6DPHEkBR4Z6ffAuOm6OSI45z6FOFwPKYYQ0F0EuXJdXgvb4KstIH1NMRFFp+ookfgaqC1sf8ezGrspmGfb5nG2pRVImUk2cWEhdoiXwdZCbgE8pvuTmjnMhcmG+1YFhCmCMPSsz6SsKOC/0hkUVFe+ha57+XYClQuKbEVpfJuTv++SA6i17Trvt/YUO4/p6FbdUV+NWmK1Z5aTJ5Vc7TE/Yd2n8IV41YvRvZ/cl/k0731qf5QQpN9nR5CYFOpwAqumjIyxGmb91yJxQlcKWxPcJcXFOO2FC18CQW2qJZbO7Rmn7pts1lRMqfsgm0BSp4QmynVjRK8UWSGAA6VVx+oormxwNjGaI3wZ251BsGwoXZn+tESq9D+JPy9vkkJs1lcf+nokjI0cgcvWEPsfIc5hmtUUIejFtP39O8kbKFexCIJlFcPB2gXCibbmHPe1Ezu6i8f9Eo8H5bGdh5AOJlMD1MK8BEpeesA9wwAwq7CymFCbfqgk5XbJYIymJZ4XJLYix3VmRl3R0aYNB5UJBk7TE1oT/ybH3PWdTPwfEt967v6GzUGI7c+wY6qo/zQXx4a6zghgIsdzEkctH/Z+Bk39xfP0S/ug1nCWv+D2c4rjt6adJEPoubGZQ5JqajuR6OvCzhagKzUcXAjige1yDfPtQQzGlUHtvanGzk+OQxgjTTsKL4fsXxdjstVYP596eN3EQA23gOA2yupblx6Eat4brtGH1l2Gf3dlnkBxmFiQbYZeB3yy6ZtkXOhtCrbpP/0++lJOIVh6K8VqzUIDqIgIovmcgTMsQ1WmbOvmId9ImQF9BPK2eWP7/T91op8abHoCJHS9FI/fH+GHBm3SCrjG7xcPq1KAdKwgoIC84IDQJOsgOo2yGIfxBMiIHXZSCZNigIwiRA98jnnWuaRUZuzZ+QmyY5/yfWrv1D69AkSYBi0arP6rs8vYHf6xl98GIn4tb47wkFQ9cjRU9DObKAGaiLJF6YC339Qon0eJaBlhEfxxJGQJZ95vX5x4mFwTlOcmtCfgymK3MIm7xTYcFPonwLE/DhzD65rnBj+pEDwMxobZtso9UG+kyfO07BW1mFLh5tcuwjobSKLTDI1L4Xxd9qZTbs9Om7LgcOBTmmwD1r4hyK3z01n3WnATUlHcklTYogvatjfD3bC9KYAQnaHO6Agq+vSL01r4BpN+r+sO7pRV073m55sNmjG8U32CGz06bss9o27dAGm5K49vS7kKT96kwZ5SPIbh9O41OD5qhCZjRFrFxomyLW1U/sJdnvy2kK89K39N/yQn+S1UcKAuqo4UA5xVEPlEd65Ovz1/oTIkZ/YMoECIrm08tMrGpZTJjogAVA3B0NEdU3ZaBuDgencQKgbg5t8AD+/WuQAAB/PhkCG6/cM6VkSqJ6z40OHVgCDH4aFdKYRbBOLv2IsEIPLl42evMU22DznSDNcQAAAAAMLcreGaeVnZShkuyjfIl2rPJLfYbjRBTxEEDkpVZ+1hRYOHelh11l6GuuEu0tKykpC69BhrDabpHEHt+flJfdbU/pjSweBid1W4/LaZj8oBRwh/YOmT2kQ7K5LqmSwE2G0n5Vlt++tsgTNVqx5idsP1CUMHLhevhfoZR6PQR8yG1mmsO5nTPkpPwOmWR7VJLsDdiMR/gvUJtYBspAN/bEETpx3Fwb2LPyYPCI3qz8GUFo1PFXN2zWP09YUrtZr38X6rByzjCqnY1gdI7roL+5MLYp7vCqbql5cNxFSolbt0ChB8icSrTXQ5epDS0iluJ3LnbSuKMxZZ6sYZ20okiv6TJA04qalWx053yVWGu7KIaVEl8uLNTL5hqxIPHZdLLJlVt7p1yby/O4PS3D3/mPTHmniz6R7P0+mfZ0aMGxYYZ52gAIQshzGsFmflpMRj8VcPHrf9tdQ9o9n+9VBzpVSJyeaHKt3KOjbqLW290uaITwT2AyEXnM5s6PGGMyGxDmbkhvNO9UlomNdZn9wM8tDX3A1BEl6fvBCB2xNt8dEdba+RvbogMqC3DR2DbJ/7nvw9Ii9TVl1YeRq2zAAAGUw7MhXCzDE0FHSHW+3jAkqG7vT5IeLXgzXmnzQVEDBrpfm4rHC8yPetBH1CLVJ7dKc56YcE7OT6vrfGc5EMVchjHHPQZy/vCtZlKYJvi1pmTzzEkKoWtbxNnP9wmPIimv2Lgp8BnLG6FH0MElKE2imQMHfOwE5w6ZQmq4YC8FSVQYeWK4DFe21BxHDxjSzGYAb/44aYZ1pepFldsFklMjPoHjmM/64PmciPboqVk/hHPpr9NnUoMK9Xirg1htV94ipq9QLNSskeYVRtL5+NGu4GJ9NSNLTVslYHy4qsN92eSHNV+/K5B43GmbWhUlMlL9ZzFwgRoraS5e2cgOZFW1gsG0CxCsALSuqcywa4XevCqMESFLIYaOtcwwmqJ+1EPRf7kC5LnT2utlAF0KtY5yjApF8olQdydXCYysOzK1S10gDgRyt85UIh95WeFS7Hof9zLNPtY6OBXiXQ9VgVuTunDpsKJv+i4y+eOzizV1Ej/kQ/Ql5WzjWOwjDpiceziFZKSXVHIdAxzSXWvcJSb8Ozm8FeC0AvBBp9uYIbxXg3eAuS46ktNDts05gV6WX2U0SnU659Di4AlRVI4gdBo+ClPooN4UYAAQkdnhA7wNoI38s2AltD5acrQaQNMwlxEhrQRIIJMYus5dh4PM4Y+vN3Ns0sPNGN/HwZEYPFbNSPqoJSJyKUff4P2+AvK5EpO5RlTyUO9yyue7qCwD8woL7qX5Pp5+CX1btpjOYuKPdKqCynPqbRSyzAuzD4LPDyT5/z2NvPS0YafNd+5U2TpLpPV5AB+FXOrW7CQMxTyt/GDoI93/992fvhA5XGeBp0nC+vUP1gsppjJnbOMIGyEyk4Xa/F5FryCUaRoMV9i8dTtmXwS7lTuLFQl/n4oX0nKvVKU20dOwyfYF4CR4mVKRPKJsHOeGMYHTrhZ8cxY8bOXIVCGUhALthGBhY7BSzD2bGxkN/t6T+7g6G29ytgw6B7Koq3qg/G9RkXcg3tVu5sdoax6dnzIJRLKNQSZeMtnYF7QCHr8nYfxPF5YHUHDKk2JN4n7lxFy1sOOC88Q6JMzXmLGFPifjhREcIxN3kwda629JLxUDOaMO9bRNvzwPDL7XPI4j9n/ZwTY79JQ2Hg802nj66UZ05w5ktryTa8JUj6SEpld33Lg8PJaNXgNKTm+kCI3dZMgz22nHSZav41BBUgqdV4/FhY1aUpbBT9U4Jaa2DdAUihDyvhWgJ7K2Xqiv5ytMuzNisXO1AQzc+d/p4dSKm96ZMjVAAY0CQC+ZFrBKmpEZzYBIgDibEd4Fxm3q/LKPy58KyH6gzhvsNv9mHDNzcLN9/SOnhFz+nELoSdoiknhrsMZa6EoWsSXcgjQY5p9ObooU8PYP805MNPd7FC5thbXI66u8b965vZc+H4IF5WiPCT9j7ji1QsBnOAIK2XWjOjzrqgvjmmlFQ4Y3I7glPPyXWJ+ziMyvvLXqs6TT4CymCE09FshfmwirCLXLj+Lt5hoHcG+9vdVv4Jr1uf5iN3QuJTmjHVNMETC/8J55Qvd5OFagwObZrKiKFciplbmguMTNGe0adgHqYxEACYNkUmfavbU9atMj99QKX6IYF9HlP3HGjIZIN+Y5q3nq57lHEEtyy9VCeZKuxyhPsRopLzkLbI5ZtfbvKBQUXYxYfzOWPWj8pmaeXAa2IwrwwoouzI7u0q09vWLjlTSAdVSuIYe0XkQ1GEcV/hqJD/aVkRwNDlcIQsCed3JGrB7kvlF6fbjWY7WoU6xR2HB0gkTL9AxyusaxtO8ES769R/8MIT96G7pvWCge/97vvzelaYgqxx3vKGAOrrOP0Wrg42IDIUW8LqJEFvtUPLSUHtlNO695giNAa52W4VCu44mdrmOzfZd05Opx3MoWf8Hzri1Q7MYKd82G9eIHdAMSrVQU0zznq5q1pQzRPf7ej3CfvSUP64EeopG6CXXRJbH6gOyYJhP0qps2lvw1PMemc+94NghO8QqxaXyX0N9cslXdOjM+r36Dl9dI8/+uBItLvKcz1KbMKA5JebcIss7iitMUyMqloQxEyFFCVwSuaFCHqYtuexPTd02VuqI5JTb5nH8M1uANGOrrTyR3ejzcdIXdNtOwiZMrUhnA80ZRrD9wVcH1YAdXzu0IIt/T/Bx3F7n/Bm4s5Nn77giW8ot4YuWS/ftSTRoVC9X67wbhYFihVHrSRfHmdyDnkw7CKiAHeHmmT+bIEt4JcsNIHu+EnCQPrD1VUq4qH145dQE+uYbxgCU9Hfiy/+BsQAiF9zNHdnQ1NLi0ILGblEMr8vToeGp/8GQQEhEtGVPcKhv9q8Rl5teBjut7YMXM+SishHG+b+wGEioG2mM4NI5u0eYSqA/XtTXt1m6sNmFYGoQMMakosrngNfZLAbYb3KCotYx2AIaPj82CPMwKkO+BKMq+md5c83rviUfR5iRbfOPNoLibvJkIXbcP0Wq3Xhn9iUXYDFB2J+dHg9X6wjtYGYG/ZLrt/QqfRbfst7TfBDydnqUFZ9b4VwgbB9r4UA7113ZJ9pPKtBn5nBJgb1p8ZgAv5HEobCepEv9EW4aXA+8hyWN4VGZab8Vpk9ovmrHt2V8nbIFNp1dPn0j0P3PzrUMJfSS2qstPfszClji/Tob2MxxWeZj1jxGBz58q7DMuXMaI7hp+H6whXcoEar+6thN6af5eftQB6oPunX5jk9SwV3KJyCoZEYv8x+Mu9Zppe4LJHwNkdQlv7yGtsZiNmB5dQzhey6HMwJlV0r6XKkK1g44NeZWj8ZUAPZRZEAQ91R3uyLUwnwM3xWQxwSD5iCtzbjX9wwX7hEcIHPX4OMfd73zXuLVdAim+OhhxedTm+yjOYBBC2FL7pjQ9W1QcWilaGx7MCslRNOJvKuV8In39hk/LDZzTxg8EenncYGU+v7h2xoJpXAJ87doYQrz05PGce1HCihc/VLSg0bP03pQyY5A03sw3KfvGAFGAfKa2VUoybFcawMm1Me+8yLJ9+O5GAYegdg2nae3917b66foXVj3guGna2H/qZY7WMyj04VtbxDDFsuNvv01gLgUBePBtwm28vG4MLUiNW9AAmGg7iSVYOQ+ISw/yJVaCsrLq4d6uK7XerJ4fnjDR5ZMQnC9KksUBMsfKcSKzf7A+5pvHRS6uSaFBHieRgWxH1lehvpO+O+wB7UGrTvDLszQjXUm/hnMd2LlkhVwiM6Nz3RLtWxafsz1qCj4Ujj6nHR+HL4t+ymsAdBxGCKsWKEvl5G4gMo6Dp+l0gzDpXHARVWxHpKqaDtmhg0JPSUPhGWVL2de+d3IJe/sKXCIvTspKA0rMeLcOSUmU1Edq4J95v45rlaDjxQrsDn0mzdodqFheW2jqUKWcceD5V5Lk5gwFKqb/Wrm9DqAY7fgqLa/IZ13k9YlCEn2L+mE4NnvKRE7WO0A5KJ9mJhv2EODSZRtptlUXpSCtEVCLqBigzIqRaNEEYw5ZPKQCUYHiXvLxQH27wMs7bbZOEKCPQQaxU2Qb+q+gFd2keJUsuFq+G/NaI3UhUOLTRVJ16vAFSmQIMiiB6ct7UfMTxG3YxoGaFJ2ULmZCwTznkctONi4u7HK7kxajyVlQRHR4DZx/mP5Cq2mGART4762ABht6FO+1/G23Elyha5rdGlTI06sgpmx8EIYOfBkoXrYZ8bdsUlBisI61Qu/nOGOM1dzgy0kX5r8eDCWlAb2IOdhZTnamEOq1svPpdq1y3X7N7kvGMsDLV8lHIxLbucuGv3Q4UJ6dWzjA8tP36u+vc2QzzsLPd92aRy9L1zmcy7sFbVhbZISZWp2p9FO2kKqpowd0XzocadtLorTQbEBNkCHWCJ+0kCDCUKr0Go/wCOjgprhDoLVq6+qc8B/SX+z9zdRCVwCcyBmWZZ2Q2Vcs8cwxunVKkyxx7GjvpRJwyRcYPSyfn50U/USK8fc18EV+zchY3JAEkC/Qbmi5CDLA18bnwSyOAdtwlXTZBrbFcRGsg37mEzp0X/9J9S25bIIonRCTfW3E8S4p437hbTW8WSWmVlc555mdnKv9AF7PJjL8KkiOce9gGd4AIxXaJbkloXZ5BxjwrguW9egKzNUi4pueewOfWMbpo8tpSZoUiGFdCCoM1BYIpapuCKNsRQd6zvaahHm1lmMwZuQ0InqHwOxKKzYpQ+g/BjFKes7VarEDWpO9pBS/gqzE9/a3K/ygepaZROzBUl8ysUgTcEjsw0P6A7As5s4+qcZhETAmnf62dZgFlxdPFTKe5ooR05QAJs3cHM8HYDEm6JNR8qZwRkvIfj5AVtIuagK4jEhsLsJX+Fs8zgNOwIZ/hSmrN21mMHOedpqfRnFVez4KLecmfFwrZobq1ujQBhQBfhc96DWfYQH2RCbAVkGZ/T6Wq5V7FiXt3aYmJT4J+Zn1sSPvR6h+IqDK3vuLYX/jR2ATCas2k/CROmW7nZM0Fd5Sf8nMxXgIbHfUWI5ikUd1YFBOcSx+f8LJzlcAoMjJMFld1g1rW0eDM0fwt3q7nKbA5vRjP1UG/zQtkwCllPpiiBcrwcweLaX9qA6ALYInI1tjoR19Bb+YBxI1HhWS8nh8SefaVX4WRwmL4XYJLpzIlJxbx9/f5TgLADT8XjhTMDYZhQk4NpqAgT1vvRj+8VsIb81ZCUHZIKBQVM6x1T1/cHRRiTXA55OTNvK0Nv/0MLg7CAax3zR0tz9v7q4Ddfad2AsiK9McFssq9EW2lD5EUWpT57RiArvIFC6CbuEm+u7wG+DF1EFmm6gqPAAVrMEmGjcap0CB0eLcXvBxrmTRneSE5L6REei/lg3W8DE+mcDuxLGj8jPggdvo006moP5KnUtyqh7UsuxSrJx6AYsUCXOrtLitNR1jLFSVuC8vxKC1TcNm3h1kAXvfkXCY64R9w3bpdhjwu0yFLyS8rt0Tu+OXl878hycGjGyanVeNvgjl6kRRtqaYhD1ault3Vn+DsUeLGpyinKDjSaenR8UudRS+P2R+ladxlTK2SNWfkEEWe8Kyj6D7QKzByF+9C2yF26wc64mOfJDV/bwbYkkF4fGVvpmYN7roFqdX+xtSdQzY7IV+FwBZPodj9anVVU5X70CzOYvqox+u6Tr9EHfnCEoRlxvFenFSXC1WLdelCfGtEbrgTAbzUmEXIBRuBg3fooZ49wMHr2J63Se63KBCfHm/xSYOQ2GXhFDuJkmKHvsDfVmyq0BHbrayVZlWZ6bnoKsJQUPrV/b2ZG6deo9/VRNcEQhkMnV1szkNbelGsVYlB82Zu/zIdVu9pNCYv/tIU+TK3zXAwewCZv7zUwgE5+8Jt5/elMQtDd2WM+FGcnsCnCXsTfy7PTJdwNzIkgVkXuW7yyAeaJW+tmg7XgdfE+yN4aUtCS/FwuWvZm8t/6UUY1NU99q57b35SYMVsI5gyrekqTltHIQfkkmJLW2zNR4VVG8EF0A56SSqC2l/HopSwHyX1oFVx7UbsuuFEhTKSHYtst+kWf08AD9tthp9Bz1naczp2SkGVya3POtSDIbYPoqrZGmf4bxKDakWSZhhuNp/zAGchlLZSmHbP8yAV0gsCsKuL+LEGiU/OxRyWZcrZMVZMJJSIJeKd6ABaPYmG1EkWSqehdqCngMtKSmhTAsIsYsibqdMuwMgKgnDOldw/hQU1dUH20pBdb3J438bIg2rgo/6Ywa13HbjduW4+o92OBTcu2dkjiETjcqpzoqFBiGucNm6SbYNFrpKpFzY2hV2MUUbFPi+drMG1R66YETVxkqI+5X4mVzVv90PtvZbo1fq1SunRhINw2CXUJkoHVN8vuB2WHtZMGdgHi0ctRk4XvivDyiRn81YxXNE+LIrvvBlMmLMlukJoOlgDMk+7i/J5rMAitbh0y424JpqY4cU3GePVFxvQZk82EXPqFhf2qfLbobME4lMVFCHAYMz6/lrZyQG+Bj6pfU3vofg1aGaNYdxRyunSqbn3Zxxh2PtIPGvJiMTyTre7Q9i64gLTDG3sEya8hBrpD1UijFI6pVkr8qEowwCuzyHKqTLuZKyDWCGto6rTE/XSttqF5lPtln5a8nvLWMi3/V2yMBEhGOOdFzgtxAuJGYwwitU6tLyuXvTTuMa4cQOnsOHTW1OqbfTFBthWlDitm6YkbMICxWzBSpN9kX468fOa7yAFcfw3ffdhq5AhgfH5FCAndO85w7q0+V9JwFfFNjEn3I+JEO8X8/USIs/0gZ0wvYKGwUqQ35OQgvIi2c+AYhwMGahitjFXaNs8XPCZNPcXit1KKBaBaBiDGiG2Q+B29f6QKL/ALLAisVdPvmxdLM1nllx8XLuORZJPsYbmi2boRvWbd/JETIislHHKaLQ2AdSqj1Z2LKyg8YgXYdy2rmV83/cwKK2Qnsbx+nRtHVIE6JkyjOjtJcAP4xzPbVGatogGXXAs1F5Ph485+oA/chDSTu+ApLVhc9OkV1s+2oahSdf5R4UYLp5yejaW6LEFVTPlj6pQ2zn3ZP54tXuFNTp0Xno3kbTC3U8gNaigH+Oz1HLdIeEaEZkFx1XupXdfBGffDu5zopZTrtYC1fYjUpC/uvUZwxWSqPwIQgCyBSgniXErsKjiIkz5ucCuU5PzTQl8aypoqyoswXvl8du4bCG0S1Zpta311hpzlNa/EP0g3iED3LFq6eF3+1Zosi4TphKo5iBIhlugBZXdfIBTA4+oxoIFggoP9i81yTPtRlkh+r9Am6D+HzXTMPTK1c3Y3w7+Tlk0ZhxyxQzi9l2Z8xfqrqDB4mlgkAKmnOCAcYxpO+IBHz4eS7FN5G3pz3tDDPpDmHx7vmKr1VMmMhsv9fQJDHbi6D1q4ISs5/RUDuLDdzEd0Rbt9aF3OKXOsdG9RLOpzz8fBpSEYICKf7UeByBeApD9PJvRq83PuuCjgEulJ92NTXGQjlwoq2Bqb4DMCS3z9Cmw1roYEfSSTMfT7XVLHudJpbl5ShOnSclVbg6TWljRUuTm1RaGyYFtrGHJ0F9ytDR7PHUm2kZDqwu6kHGlRP72kQmdezpeUSpxcJ7cx5zlBW/IsO/2b7qZtyd29VZJj4iXUtKjlMedUqAinJfrs/T4QCq8cWKo0P/tlmKVjZMYWkZE3VYvd6fln1fbTeboBeHIds+NF0b1ti7y5jREy91cUGLiHWZYgiqtqgV4oKyv8u3njvS6ELK1ec5cUlkTLDctQ+IHwhLUZCcKGa+QFlDQj3QgqQerfRbBKq5iOX/os85sJJvFGDt5F1+6Q4vEGHQpxfSadinUkFm/MMlprqqYn/YhAf4RS6n/4hAAKEE02B/NwNG9+pwd0ORAQ+PoTuQ0+2lMsUL0UiGcpwWE8SbNnIlvAdShcmQEEnuPDpJrbUGoybleTEJ3EYTaw19oeoTTJa0NlCMzje6vSxtmG3vg7fOK14zPtPEml78+FAa1WmgOJEEr7AJud+H39Obgj3MilrfaodDBV/EzEWpoxqKwKH8nMZddCLn+IAzlOPXtjHFkcvmi1d5jZSkp3qX5AfKariPmlDE0axH6QPB8vYUib3s6vzlXzzAXC6YasGtdN8swbUQOBVRISdi7WRRHzFF/7RnkKHZjIW48vf9v/NZHSS4dx5Gx2B7ug6HN83GymAV+Up/8FcD6RMtSD/Q5tNYJG/E9saLA7ZOfWivD17sBjHhIYbAmkc73IoeRr78zoXgnpr2iHckUoZDjYaKGosFclj17n2ZQpVUI+JjkCOqDK9LGAEDHXfcvZ1JEN+y2OyVX2MHntQpHc37KAEMAxrMlXOY5Z69aCFoOjQg1t3uDdqaaFZQNbe72NrQKknqyX2kSscYfI7lOW3SwBSV14kq0P9Ln9n5ZlWrPVVs+HKOeKYDhV1ToKgJvGoyM/gDeGp2tbHh7CFYFFmxzTfEH3WJks4JGf58slCEz4R/ZTv19iQfh3hCKZxDiUl2CsfUaOlU/fT9k4jFCy7Ec0mbQAkVesMwIt5mi9NRm1mwEbgghxF1T5d4YvQfFhAfl9kk+V4xigsDWS3yutR6bFQDo1h/1tebq/7FTmaCmXHPa1FfuEpcxyQ2hBFtYYY6sh73+jsdHP+73anZpSdCrCxdHYWPV8OtzVrTUxD5UzlD9r41pdLc+O1xxHrK1OF2Nw87ab2M7lTiCJDsMA2l9pmTotvJbvTUVlERLpHRqHLCAnuz2/dltRCdmQEhVbxoyh9juk3EjnFCKqUnjPMs1iqRsCEiQm89XrQ+Tpq8Al3fFPT8n3plQUU5A/DA1ETl+hUwi3SnBnWSjtZj1/0SXB3Kyj8QxRClMi+YPHaERIrzni8KMrmc6OYj5CMbizzurZzXBysm62mQw65v/jdGyKi6OTlJRn6zx8iWI0Fq3fGcwcQmIaHR2/TH7RWRPfhHcVMJjpNxohwzq0HjT7pxWYN94a0TYKXnAzoXvzhbVXvCohQC1uvablp+U0SB9uVxAShKU7lij5f9nDJNtF2vih+EnXj9T/erR56pzQIJoOWgmik6IyNZd8UmGMQmr3eA0i5bUXwT5/gMlBIxOjJwlucrxV5BzAnmfeFp78MaLzLj1LJtj8Tpw+9R+9IOBxe7l0uxC/QoCdSKYwImqCxeNiYL2JXzd5HwgPmrIymwZBJP1sOxTaY78AyPVKf/+7wuOCu2MER3EJQr373cPEwPyXcT/qD63tZvwsqPwdet5IrUBtByc8Djhg+mgIFGlOeGztvC8LGFVfc7yFlaJ8tR5eQ1saerMG1l3D0NJO8qm7xWs/2cipxRRJlHdtBG2nH24oq4hNOWw8c8wefF3Cz6eHHnnz/N/jMFiph31MLtSiZtbizHS3BMo/rZOJH8fcg2/Q750KeFCfH0G1Bxjd23zRPT6lmQWiq9iv8Jig9dgTIeyZXBr3uVhhNHw7j++srNWm3STeZ6aZcJ10fUni+6OZvChGRCHLAn/Yi3jX71FS3HLLdE3vuQJ1RmKp37pa58OApmtwb3Cofem5W/6mtUXCvtXQ6hr9WOLaSJX+o/oYoNQg7uuywMafNkUjAWSudhKFzpMnQ2oj//Xxj8pqLHGMPq/ns9pvTQOrATmMC0tb2haRQNYNoHvQKRfVySEP+HHWdM3ImV4cv0dmZkg8nn80q4SO4KU6iCOeU+8Sj3qQ5U5e+eHr32UMcOcxEtq/9kYtrQzZcAXYn4a8lbJqrsqG+jbPAY1L21+hpWh862akuOKLHY99paJAWFe9HN1iZRM8hepsLqAsqRqI3IBpycMMydVGyMZOJM2FKpvdJwrd2vA8c4dkN74Gzz/N22ttKmu8YXc9wzjLoEmmayhOjrxuwUkJx4+JjwBOmibIoBiGE2Jv7S1N1m/OXo5/inCHuwB3PTmCe6sqnyD2/ZeCwjpc0I65aNlAU9dRgX3fHY+LwLIZnAXmgKQI+3fRA6v0k57F4PR6brRYdD3o0/2sNOS0KandyKIm54p8P0YeG55etx+Pr8zFAoLZvHQiv0qzTCP0H+kiNfhnqt4Mkg543ZGYfbNwSeTO2GwKA1sAQdwvLiWI75Mc9GVl5uMmHd41m0UF7UGu7xMlQ9tZy0mm+0Q6IOIVi0pXypC4uJ+XpoIhlif9jwz55NEw9VQcHkYHMc7ZBqf5RYe3Ysr0YQ1l5E64/OGvkVfvTsc5e2uXJrLkoxU2bXsIU/Ff1Dvhtq/+eB91GWF2NrXzPAqjderX7/Dcit3SWZIctcw92+AdX4ho1nWU40BamxmG2EvdECG0ygMwbgES4MR03d25xwWhj5rOVeq+NFMdZ/UEHj6J/s6Hq5aY0ZX+pcxTSpuNszLf38onndc2b7AHKJEQxuEo6n1Y6tpYosy7vZAENiAB/kS0NwJ/w3RT2YN1i5HWVxc4DEcbaPufDs7s6bbDdcnzJDTpvrntiAlsYkXbRhNYLz2391GPQZTs4KbwJBAkjbJvz4pP9aw3OCPP3e0sQsVxeSjBAxOWjFkeOt29TZi5aHI0qs8FD6HYgTuw3GF+ab+yaTmlryT0I2dmvIRvuz7H99b/4HaWC2tmckxUQx5JDIs39TQ04pMBBrLQALk1Slcm3aCpabyVIMOn816g+JTfBmlbWgjAE3RmI46OVzyvvAP0R7XSrwX/pyN8V0DMaH5ylyUrpW/ydwgniAzf5sHMt9xDyqe1XZqp34YQUO6zomv76/FN7zuonnrrHmh8BJAz7ccZMwXdAVo4lKPKv30Zz6Ysinwy5RxHNheArod4KAQBFzXex5H3Y4zs9++lqMdE3rhZXH8dNXs9GiaGetPUhG4d3WhBucAoUjdTeBER0YD9wbfB5cznS/c4/eWwgRHmNfyfbx3Cue7fAJOI9zYkEefK36E9p4aj8tyJiL0drHb4dIxzZJXrDfnNurzJ1+RRpmnJLe3RcPnvZZIfsGeT/CssN6BQsIlDrF4IIYOpmCA2aHVVww9LXnSSwjE76lUTm3vZcgRvKo+F4mrZcwCRfZu6pLmB/6sKK3LZYgHOkxT6lk5GhPxOfmWTkZEt51uapcpQjKyUg7QXmwgBYimkPDt+y/qSttuiq4PYvOsrPCKAkQLNcoWjgoNEWv13Qcjf7BT9q4XqhRYH7yrqJjzIXXAPdaYGIl3ZzXRn/Xarfi+Vlwgl/mQ6oCD7Qsw+6FsDNP56O+1CrwXEXL/GpAiLUODDWdt4zF3PSzvKqoAmqLluP6ncasdf53u6pxw5STjg1iBtXRaTwkxFF0R7yW2JbcUPS39vr8BqaVUDxji/QC68MEPxm8bDJDTMALiHAzcilcoN5ivO6QRmtax+PJldL8ebdrGJiseoaceznu44oo/yPh+Em64x0ZTZJ7PSetB05HYupSJ+Qft2wbAgwn7O0pXZa6RMs/QQQzHZa6mZ2B9maMptMtk620UrsS5fefYMdtyOKVmQWY+zkE0ZjlAbWd2vqxr27PBy2CmMLzaCZvhXUnEozHvK1xSObzAtieMcwbTD9WyKUyISYXDIP+dkIRmhjj63Obpy/ODPp6MzUoKEd3pxzxnYl+SAiHMI6euHsi3vQu2PiRBaCJniVT52cDnt9H+8GjZj154ZlfKC/IdCyrR1ky27umC1GIYhOdyz5LOX9ldXbkuwYuEoQK17tluWPQ4LmV+9S9s4EO8ewffPkzstZKLzwLy005PUjGAlhBR4rzHZyFHQjcZq5kUHHxSY4hOra3i3WCUHX2mvhAQ4AtXxF/x8zE+MdUZt4mwJmFA/E+G6GSaVFNQxOn23PeolYdq3qso7bSqZekyB8biybWyzoIRw2kft57U+sv8nB7lJi8yVPTC1hi4MALJOXGsLWFyPdlM1wj1wPRD9puXrzjDuNfwSQdi0DGMby3Pd27sdYIPg3wtbOLkcDgvWo3z5TdGTcjMjqM/OClgE5fzGVIcJ1OSGquB9LTTbv+LadqlShMYisbN9/BWqA/S1lyQX8TL8cTWW15KeuivnguC7OPDuuefB8Oy7VLe6XeQBQg9OCcve6m4Temoy+b4UadyNXQD7swi4uaNK/Pm05AVvQNAN06CIk+UUxjc9SezWRiShCzuIIIgD/K32VsCt8uzpy+FgGQ8rJltOGogBXLtWgVTPUno9jWRkSumn9SB1hsLg1JEn1AMUWaOYM97ahtJbEYi9P5cl6QpXxwHOGVzbTK5KlkBz+q0d42QMT1GIEe3z6kbbqKkhEqHHbM8yydPzrmGrinCnB6pf/Smg/YiPpJs4g/8dCoSUczFzO/Qh9tkYy5aHzZLAVwmHfabR/nqQkyhtFVWvpF5wlaVBs7s6L0RdAOq2My6SI9BK2kK03Q7UFNlrhfrX57R2rPNbbr4ToURPBydwf71eTJOIxYVPYgF6PTxKLTBuS9T3M7vCrnSMsOoQP2IfUPSqsnXJaZ+LxOGUY9mPMfQWzjYE0KgbAvP2/+QVVLo9eYMVUIUUXZuGIexJAf/V00YuADNOgXJsxwobAPgOXCV/0iqTfd4dPX4DSWMC6CoHUU0l9XT0aCj/hDhCFJy9maomlBByBxgvi1bKRCLUOv5y3yVAyUYS04vLmdzqkvJivp1GDdQexn3qzY4SOAGP9IYSY6XaSD7GDWUshutnFrXNsXtciQ4iq5jVSF2vQ59OviH6XMsAsUa9U0WVCECdWk+a9kdV+QnreTFtOdree4AoUcd/OzRVsYY+ULf0hYlWIwjSk0g/ZYHeFCqBEPJATk4rBUP2E+q6ZyMi12bpnadOCikk1AJeJfQ+y4yRmW0I1jYFohvM9GFgiGAa4ADjvlsqQRXdBBNfP/NEDChbjlDM5xkcVW15m9sPzitbkTfHKlL1GrjJ5yi+Hat/Y7nV2EAf1BJ5KCv86f2hwNLD7xgnFVjeUwcLAO2IQod1/C/JCZeiNGM+L/tjCWtYSovMWtZzbZzhvER4PRNxZtk5CYPKrGB38C8XTEwI41IAHeIY05Rc7zATSLK9u3lDDciQjMPAEp/NetmytwjkBZvCku7l9uK32I03bRZuDGhOWrSSgBsAGfAJKInEdZeB8Fy5YDH0nhHzlrvn+RYgn9isIZrbjJSJQiGmoR3/x8DRf7Rg5bmiROcD1lskkB5oNBlInjNUynQ44tC7gK+49y8QjiE2/pUafcCtgg1wUAmEIJQHO85UgGjYPPCi5U2occPfD7sdKSVD9qjKJpW17JCgsDfVOpCjgM+NyEgN4F0APetg+OPv2laOZph96vVAuJwr23ddSNVsXmdVRSu+QVzLJ1urCbE5eNx3oSM0dtyBSehLuKVb1wdQLiUfrn3IqZRojXotrb41sTOqLYC9PrwJLlFqCAlDCGndeyo2CWaf1Z9SIcCQ2gN+ezbPTx9PI6LItVN8dDmXFKTnC6cPj15d01ttLBXmZPv7f2TBCNUmllp0unlrQJ42u1kYa91Xz4yiaRL0lTQyWduYZcxGLsRityEEItbx/56sGdpC2qdoDALSzCbcw/qpX1n8phynVSPJmBLsrCU5eaGaj14cIdfLUVNYKqA49nESuNnPHd9rBmh9vT8ETkTRedEEZb0lLm75ICa4lAAI4flJjjI/uo3kW8pE4tRrBExCA56Dh4asS71SiDh1WwvYPeFY0mgQ3PStbC9RUxuMDXBi53bUnIWSItK4IQo2T8CRZIHeH6W2tzKkkK7vRb5QWb4GFeXunQdGgkhBaEHoKeAZB31tcFoxWMwU1lF99lmr9NYkXw13Cnya0xmtu1BIRJ3c4c04seAOwGIdRii7a2n3gwDdlK15oBSRUlyWFHvcQwB5UnSY5SdL3q9Sb34bgH7vYVyPdnko6bIocJ8+PkZ5mMMfZ+obPaHC56tb920bhdZey0CVH01/p+t3pPKMf6kHpRilazq4m4P8RbAqb0JmeX7LpvMoUpwSKZsTTSAUZiLAFKjxZbJEdtgFGvW1ZAJjvd4lsgFA3Y6HOwoqKNO61CZ3OoWRJsqqD86mE6UlpkaVA2gxanAS841MRdJGtQwjn1ueb0CvqJEfiBwmlM7kOpxHE0vV15c+QLv5fwSAwCnTscrxaVmrEp/7r+rcVFJP5L/NhnEhnDG3+zncNvCtH4hDkUObKNWcMObNoy/YIY4bAtBDElMOGyS2TmpU077SXwcKt4NIwZflMX38vf1qxKCvn3lByuvEx29EpVGfidsuSDsMkhn/D2Glg2+rm19xE3aIaD4CuisaSi2xDR3rSiedPaT/muR8D+VAIpvsf+sb6XFfD1q8z51rNew68wgsEiZYQzUWbLIB9dwnlqwboNRT62x42kki9HOEfPuFYX8C01fXkBD045PltuvQtc2fgNWELQYgKMZJpfUVb8srHuU1FBu7lxGZg2A23siVD7WOejMP3WEv9H9dTaop8iFKCmagiWjw3ds+ZFshDlWAwxsbYu5jrGeiuYsTBEYMPBAGWRvmrYyUVF9ZHt7FP1iepHcZe/LKDYOsKQRDaReILzaU8xl9LXB8QvRRdMBBJOo8SMAu9y+elPInrdsCIeWZP2K9CuTWkZOiKy+NsX91vxH/GrPD94mkAbs+e5qb7oepe7g2Jbkkt3sJ5D7s5NHcp3/8ipkC2NFH9XAfCQEXmcihv4sM/TCpez2x93n7c2y+g3jzsgAQ1uH+rK0a6YnuRFASpSxmLGFRi32UIaLZ+3HzddIYsJHvwFj+fxN/qicKGMM7YkGqkp1VKUSrjSOvTp0eYEuMzaDQj85n/B5/6zgsTVsRdYPpQKwBynlnEnRMesE7uspNlyDtwu79bBQNNOTzquatPlngmpO/n0XUrzyKVi+06mGlJIsz2WpzHgoBI11eolpsowxF4mmXj1Yxqjims7Mf9xtmoZPz4QCGwyBncCCcQgi7HZdXC68lPtvVYVQwqfRIzL8YwxqtbVzxATQOZA8ldSxXcZtYGnrtVTznmQaesTpS53pSi8FkijBasvGfJN/7U1Y1LMLEV6xD0jfbOFOHG6HMKQepJ1h3haOaGdgoSryfHJxyQXrOIDyGGtvSvQ4aV7UsdbpyQCgWF1RWcwuI+BDYGNxpU1Asku2AmehSMnFgM1bjyOES3MqSQYFUy6dpTXCHO+TPsdIoTm0R2VZwho4x9Fzo82AAveXvj3XxVtWR80txzAWewlBbagfsi/eHiujcOdA0TLMPKizfK+71as9MF1GTEdWoVEzWTGNwecVFvLY+XsArR2nP2xCrBszCbhGhV/Gc+kTQ1EQkhoDZ+eanyi1WPnGA3Ig1EAFPkBoiPLiYOzOfYBNOkoUmD4U0Lg92B6SwEhu/c4tc2Hnm2svJJmGMgozzI2X26JK/NDrECWXgi1OHBDu6BzTVrOamdqMcfCKGIBvnv1vUlZZOce22MtI0XahzqSpTF7ZhRNjWeA0C519+e85MYnyJjs2n1HZC0QksDMZFcaAcbZ6st4TsNFl3llGcglj03xGQpAjApfT0ZOKVNy8BaXRO9G+a0BFrCX+moaNRXz1P//rkw5okkRbwX0qyNwVHUTM7gfrI7NTGUOtxphxQSV0Tt+2+BamjBOjzPD7VeniNb0N+arborcw4NnwUcM6FeihW8grSwtBJZNsm9E/DD6AGXb5tPQTq4NYmvmFueIemZXNefhUOmESLf28G2baeVnjnFDDJRoRdBHBLFMlLZc58tmgm/LIBo7LsXy5uyS9PHlCfUYttwdKJ8uLW2JaYJoz/3xUT4wbSPvC+EEDUNqc0SulXyw9xvASrgWIScQdzZrhAV1nicxFI9NPanEzO2LOGgAsNvKVgx7OH1ffq8CU7/z1M+qo7tMRSn4vOV7+8m8RfGJeRhlsXQaH+W5jRfL23nJdQwY+JLEBAvHUeUv5I2+zooQn92Nfi8+rx3n8K09ubUNXh/6Z7k9MafgPmnE2Ib87nqReXaAUL2TNRXluVybysSSXzsMOYqd4+31PZvkk0mHMJl+qPkYp2ZQGHU3AJCOdHof64GUdRGhsvcgf0hv8Q4KrV+M1bsdHnRsnesWZwAHwWL9KaUwBk72RxkiYJn8CkBwiOWduP0o5hX+wdeTf45iNTFDH441PkfWkuFS014lZ0ZGLVuPF7JfEGGBiM8NyNxLa16QW//Tz+93mau64vwTLm1K881sWM0c9/rz1a9kCNNCGcEu71dNc8nTfzKBLzBxR0GlkEygsHpxHBYnxswzH++/GXJIV3g223FBfZnSfH1PmLeoyXvpYu18lNqovE9kFyctjTnKUFbUwDUdmChMS1SzbfsYUuI1yhKCHQB9yAF2OuEqQetILclM5tEgBzT2Vxdwuig1rWnLbq+bwf3zeM8hai7rg83bHM91DgbVdBIcE1/Ov4wcHQDb0En0DYggNpXcZw7SOx7+que6XdSrRX3O86WavDs9xu3/ADyrMrlMcPjbLOUq0BKZt94Ywtoag9lWLmRxCn1+11pfCoqIUnSCB2ngn9CfaAAtB8O0kgfHf6lsrYygMp52R03PGXOz+Czs/7S1UnY8Oe/Y7ESGPvwBxL6r7/Es13KrmKcpLQChavpCKlVhOaIJ0N2r9lzRSuMKDSbRi0CiXE6mmkjwQ48Hf4zk8d8+/ST2ddGFjPfPrEr0DgJsw6IzZySjiHCm8unxL9JyG6/MRsWg1ACvoXUIOALlFM41GpIrHPfVOcUCTCaWAHvk+kPnVUr8xuLWYvMjbg+r2pssm+EYagsUSKKLp3TqHBFHVHfZqo2e4P3FuQOH5F8O6P2SR+NKuLkczU+D92l4Ao+AT9Ls/gESSGrj/juyrQKmRBQWwfZuw7lYh5UibWCIfTSmsFAga6EthgRoyMnqIglA5XC3r99qlH15Y6ApX9cnANB/CmcYBLM4cqqhimSHTyl0mwQe8b7k2T+bFvzfS/br1eKyfYk8KEN5tcvNIL7lzk8RT2NQdszDyT/zr40p6MZXtYDpG67jmm8b9v/vT5E9yc2QS9YypcxNkWEmQd3ukETZliJvDWxle8V8Z6zpfO1E/EQWDiAe4a7s3z+SmdV2ypVQV3so8y9y4veiBbn/nUMMrUkkq1XEWisS3WZYkve1gW2YwxCMo/DEwkyWuA2v+WEX75CbDTDejeAe8wsLoaHenOFCvCZ0NYqp17GE9rnyCTwFWzBZm1aTb4Ou2dVcrxgdN/4Uq+H62iSZa59e1bVnzJSDN1g+turrdjfVbv/FEAtHWjpqqZWAwagukeYzbfncfAUfYc36bPHmSbshTuskJOfbqZfvrTiQjjNoKuXDOKNK67thJxBZVNCy20pcA6Vy/Speh1CIK41Bfn4V9kC9Nnzbtpo50eHHsf6o/c+zbs4i0HYKncF3XFLpDy1T6lhxL59ZvT+lBY5H1gbJ1bN+dYGFybuVF6mHC0c2zjSmph1qTfRg3boJpYM4ehXWz95A60DvPbl/tYbDhttX7PTZm7mIj0b48mNTQ3CplDoZjL4n2aYSSFZFeTBfqZINxI8oell3KEHq0vs3BnJZSXHGPHiYO5KkdlRbPvzrrcSCvEyY/SQ9Nbv2g4PARGvYR9Q5qsllzeBdp4bFQy8gjh6O+E6YmzrblKI5oZwzrdt8Wq7cwBbmHUab4PpCtdCaGRqxmPzbxnB3YdMRwDMiWPj+ZNxELLY55kY0xgRyJW8vD3NnotZYpKJVprXcu/BZ0xBtvmuBy4rxp2SAMuf0oPicVEaVrXbDGfUbA4riuGOtLdhLtRaA2SZBsHvs9XSCB8N07vrhQ4/6AEVAb2ELjyQUo4iQjwPKTTIRFivxdxZAjfUfTh0DWo7geIo5mQVu4RAvs2qG+HMUCqQd2295h8BZPBrYHXBMTUbuOhc0ozzWOxYgcOtkHUPj11HSNepDT+Hc0mDpvyCB0Eg4hoLJMCmIJ1CahAQHWh3bZlTTHE+KCaCZcu57f9fMQybZZmktEX0bJcqDvlTTo3udw32KppQWPDMvP6RK5qWgSRAPijvnd/E1k90mDIvz5yK4AaSulPZ0/IzT/j+NMKJNWxy4tuRBa9noSKLYCAMEN8W/LcrTbM/GEmk/l4X7+GbxvUH6Rcw7k1DIuxfjzTiGXcEx4xevKja4KK1ziDgSAGoUnXNkY1xUwd7KChel4jEYD6EX+80dU3JZ5mo6K7DLb+MU4Mzl52Or5AJtlEXDlIyBZnPfoq4QoNZ0Y/GtH2U5JE3w7jxQQD6rtXhj8BLXrRGqL2xYTkbxk1FmaWsXfDEPTRz3CyEBbJRjc3V20z8N/3WCt7rpHo3N7JPo42Q5k6m/4XWcIb+dPmW67wrTsjspRrPPVgAzg9trC2/dLVfl+HMfMpDrOnoskTHBV/ZEWStP/Xh7ZrEnzIvxBj4Tv2ayhowQOYVPsrWmgu16797+rrmaoFRaEzlQezCdYa2YFJYqzL4LNAA1W2Hi0XFj0GRmX30D/NOBRXZ7NVJgG4/BZgdgKfv/3Dqd3vSiRMisR/4bwVvTFUAhvUdSXAjH1F1gqJAeUbIjCBfQF6Weq+HvHqzZ8xukqFpN3XN/D8p2pd3hPCD8Lo3n38dgHAr1YeRgsUlIAOB+z5EtTo6LxzLjyiSAvMYLmDhCYdoGk0lKSX7OUymHjf5IETpsar5KD33yiH/b6v5QspYQm9dpFetF6s6kP5bULEh1tJDxNduMoo2rk7ODsR4iUkkY7cNZxXtekhCNU0s1mEL+Qi81WnpSNhz9ywTgRYiHVBnCx+wqHJHDKmowGFFnA5CkY4rQkqqUAAySSskUr6rUjFpMP5SquKOr/PdPEuxeaY+fSN5Js4xlWDkDDj6Hf2Ypy5zmV3syY3S3Rj57OcJundfuYergGHyZOynTFQBE+MP4tu10mQZKuk+n4Xd+3tBnbaE6C6UL/PFSeOz57SioajGVmr8lwu68Q/NkASoekO+9EX94z23hQSYR3pC/PDnKu4REp7HF7OuSxxvLr4HmtZk0vsQ8x2H4IXbgn+MX8zAHZJW9Enledkgr8/4UAn8vY1nfGOqp63rP1SlyUfWE3o3PCVqeFgKWelwdlFUVbPIQ7fkjCZlYPCCniLWXQLsATH9YCbOG6raS040q6R34vuTt8Z8F0g5V6AUo8NGMiOiKZBFz7qITBw1xHH34EybaPH9ICL2MAFMHLORRvAqA0EZLq1VDVj5Q/k5UYHQlmxarZ71wdhHW/OdnGLjaqZpgFyjXeWFS1tPdLC60/7UhWA9RaHvn8t0th/EKlK2vwXoB80A/XF/hAyZBKrwYojKEY8VY5WlW2HOH3OTGCkedK7slyMSBYTgi+CUae+pFbjyIThAZvRoVGZfq7CfiiQ8LuuhDuNjOBK2meJITq4yeDijPcCzRycvTbI+58DyCO59mLS0znwxPWRKv1zzQHD5Z3vcUdV2nJZopRr6y44yAzd6zXXcgAjoTvBs3q05AebaOde16yUTLg/uSmzGbiI3J07rUJ1Eji5g83vE/7Paq6BFZc60QT/tkiDzStVTCWkp1LOSEaFwiyDNE2/QYgDpA2kwdQJ+pSBrNUc6DzPnFodE64L4ODvyBkra7f396EZS4hpWPxgrlKriOIyQAWzGZxKrjFhgTqhdYGaOtcCoTW1TBBcq73ngD4SJfQZcozUdft7LLWxBDDdTR7VbX0kcRxs2JRL5lvi3aej57DCfgsv5cTyjUQcgT7A7C5fbfGG27nyIAbjriUph2fS4UWV7aqkJpdp8fz0UxGh7sDRrrSqn3zde7Ab8mj1u1hhVUJXstf39o7hSmeCIhz3RiKmlD+OC5t8HinoS6KW/Rzm1+gPBZYEC+qd1uSp8UcR56EkjYMcX101aIVbIK4vznD3cRVIQu0qUJ95DaSk6C6kxC9izH4F943sRXKMgLBvl/hmCCsBnKaRB3sWIiPVxvu9G9o1HiR4i5xFI4TyrSSuWjykX6x2t8PU5mZpkGqEr7gR8tMGUv2xHgtQ//tjjNBuRsiioYuVInkZEgZqaEphPnia5kq4BDAlFtb4nM0pACla5a5m0BWTbLpJ2lY78wcsvYqai5jNhj5g1V/EiDt3HJKoZII1dyn7iNzOy+sZdurvkHnbr7Ow9M16NwwrGGkTZFEMbA4EZ10Q3iFiZlA1E2HoBD0TLGIonln5mJdFu/L6cLYUwzssLHaKPF79hSsz57mvPSX7qH1VTylbl0LnNW2HK8u5wGRo+0pV3ZmNOhk09ERAXTpLltLwmnOlqQesYXDXNlSYeXVgc83a2w8bsH/7GxvgW1VJ3kjBfwra+yJeFPiyjKlaPB3bVl9mBuI0qr3/L0XyBaRwHEw5JONmWuX7w+wuAkmBGjndqwSGbffWfgyX2tNtbNIVPmvtGSqVMM0AOZh3yQ7DhNUm4A5sP3/JfyztOBpoYWhmeSWm7pFKEdFcBRLycA7wBZ8sXp6qH7/aBQ6nok+Vhw/Rw8s5RrzOZxwnQoffxRfYmoGh8dfPN2eSPzqNZTAzEs/9wjax0dTVP9YgSu9CYsoFrnwrF4iqEF/P3dtLxImtw2IY7XlDFGSN6CdVMU8h1H8oQvDJ9IIV+ycovB9byFoLll82QazRBgxf4ptvC0ymmAXyGRIqaOst6NC0cUkyE9Odp26h1bOVDk1jzeW7CJF3bAryHxNnnyh+ELNAuq17O5q5Dy6GIpjovwTXzFV07EhP9rzuweKNiGSO3tmr1mD+/VZhOzPxCvK4gywkmiQeVE60Hk+2nKlP/47guFC0DKJItrsxA9Y6larntDYffgcM9ceqk2PTaUdnhPW6tRF8uzmKBMiSOT1HyYL/2ZPvjWmOH95XLaSsm4XDWFfU2mLnP2Md35XsSzhi9cyzJga7v0oCEALYTGoWayb6FDAZ9XR2XxrQTf4pEA7xaxlyzzQXTtQxPAAHFp2nwDwcPkHrtinqqK7lRZHi6FZHFBwRKt3EE69d7Z8Y6QKInT+m7G8L+L0MsbZxTNXOQsWnxJFMTsw8vxCNLqS+k4PvD2upwS3EOAkOBmBagGev+RLNj+Q9xaSlLHfjUaBMzVq3HTiBeSnyXOcCvYsLFIrr5O2g51giro4USJlb74CPj3T13gzIanQn2r8JDHZKqjAmB27yVTWCC8pCJ+RVqQlQh2kgiJ9zc6HB6i6s8V3lh8E1yQRxiIDgbjFBnLE8VDvqsPP16StBJgGAnwc7J86jCWVnMqL2ocLuR8h/W16gAEga1KEhrEj40ZnAaAEjFO+iks0+Ee4Dq6ETnrJSlpyko3ucKtviBfhqHdKAMsbgVBOXztrs9u3eNqK6uGwrhVpGOjYELSPrHyNyhjKnADPq0zq4rTz8h+nSodVDOitcdRf4Bx6vnT+CHkCwEtl8lS2RgekrMVm2KbdPliBTgquaq6Nryk/jHFgw7XzRjdhbHAmXnVMMDNE/Xp+TKX3vj4qgipBLdXYf+4s6GN7S1GUla8ihc6zuUQRsTWb8JKCuMvMbBs/aqu5IJbyEmI7ULaZpr7spewC9/3HMCaPOOkPkckUaYZ49MmjlHdUQ4WeCSp8c/ywvnieNH8bGWpFohgJzdua1wxb7ARtmBJpZ9z1WCSU9HHpqPYQgGWBJlxsCttpKS8CYkdPKS5Gj6+L/toDELA0t/pkgIz0sNkzrLvG5Msdu1mSv9m88GeuLsPrqLvUeUCK0byCmvwGYqKVPD9FQkxdEKIqr2A/Ws4htW4UfDRfoHtvyD5kdgBwSWPOnkk2fW3WEndq6QrR3WtFCjwu6yYgnRbhUKnS2YhXmyI68KBgRbkef2lQ1kqgx8KSwB9b0LCtc3BV2zE3cbT/6LO5EyH5Z9W4yjJ1AjwY5JaIJQh9fc/pY6JziCeqakoLiv01whgv6TANQxLTY6ZaVloSQwYuXOHpGor0rTU0/NAaZ5GGXS1QVjKkP3e6anSWHUc7yK3nDwfjHBlIvHlcxlML84BRw42cemM2AI4/5c/NFbutEVm6+gxH8bBcRRM6Ajwv/VZnnoXVEmLwG2TS0Bhgm3Sa4sIrUTogW8ml120q3ONDTooit1nJr7PCRS/bBwKbj2sv1KaiNxmuaXkXSu3+A2IV1k0Ft/CbDzebPannnInqb/9M7E3XTtul8s6v5rNSZTu8IFgD9gmj2ytrtH0IwsGJYij51n8WO5pNBRvYTwvn/grysGz7YrB4U3xwDO40+Z9zPmP551UnTvDScAAQepVG2CZDBIAfky6xI4dEMK0MRpAwPtSkP9964BzGe2JzTz5zCh5csCuCkP/hFmlJwY6ZZj5S4MqexS0IYbOi5e0tNFdMihm3+C/vm7KvldG5vJqqL/+aZUIGoKmgDfNLpZ4l4EPTT+PPuqFi5x9PPoqTgHfV+aebAZZ1TxX+y5uGoxigF//VlFI34P4baRRnk1/IANDc3h1qv+lxqOnZqAPogMKsXiI/MBPXNlRjfz4oc7pAExXumaBYQCq/Hk9quXeJ4Gm5gYzZGYg0ac614MmCXbtKjLXIFBfkbuaQ3LLokBAuSK0BCEAktgNvcLjQPprRY/InMF5hb2OcfRJEvQ4oWJlS6dz3EIse77XPubmW90NPZJU/CZCbjDoSuYxUQ+XUEf7ULJ0EyM9+JpIyIfw5TL1K2vEHMrIWx0NmzTlw1UdbYEd2bm2KIvlAd6zpuOAAAf2fbyidXtLPrvnv6VC0yyeVSUabcTVdN32HpDTD1HEl/5+072rL64E8Fqd5qFggO65AJEjd7NoIDJlKpthm61orZQPkN0EIyalFPgrHlo/AbkNCBD7LrhtlRheVzvH89vBw1u3e5iEXwiOjDReysgzDfHI1Za3bjq9KteIdL6NMaI2EACYD3zbUOzHVWGLHB/Gfj2OWC0wEQwmR86y69iqWkDnVgduAEXB83U7xaUV6FiV4WBm37d26W0LLtFmidBjN2mlggnzyRG4tXCYf3gMWOgxkxDEUAOimVxXO3Q1gmPdl5KyydezuJ3UMSiM5YHllQ7f1Ost9NyPDLnhgGc3FXO09hHmfZy4nb0TJXIw+gPBZMlZsI6ZJCXnyyk27SwaBA0Ap+mIIL59Rb0EUyOWHLDwq1/zsDSynsDhO/fXAS7kz9Jb9NfaOLn2Q6kXX8P8ObbvGxoePIbMMV8h63EAbUMBtmmF0UUKFYV9F6F+xFuPVmz4U2okXvHarAZfYqs1OQJt1lD27vSJvnQYypbgeU927+f/tOj2GMK+tVbVT65IhBftJsj3lTtRXaDlMheME5jScPDADky09EEd2tqIMeRRf7zRQbAOpCmltLsSAhLgKRuWPl7zUsuz0AWyXarc3z39lrbYPyhGGXCnjD0cdoUIRc9zj2fA5Yn5E2gmFosQ08EP1XDscdcvowS5T4qNie49qcAx/6dqpYMZyXDMM06BOP/u3pB9cbedZ3q1u4yCaLDKAqnZbsUm0W1wVJUqhw+VECNLnEtjLFe4l7lB4zqS2KY6aIPkGsDFR6Jsgt5NlL8pzSbaTZFU2AoiU+SaAjwEi8vBqmJiWT8cDhFRsnRE69wjZmMhw5pwB+TTAvLsu/tl+JJRnG6E75VRax6yR0L8o2UPhNd2dCqTUiCOzn4Lk9OQdXpR4vnr27/MxFZ3MTZTcoe2RGnIocIVSygQDYFMti4K3nIIKpED5t9QUZVNTEbz1poks01nzHVSK3rgDBMEdfOLWZQcPt3Te8zAtcBffDdXu8YgvKF8LuqXr7na3qTGOhZe1wYvc6klZiSN+qeXlPOyHN++17wAE86pw2RUqGXTGYQ2RRwnEr4VEI//lhTICJCjfXMrou1+M862cIR3cTGWWwfC31nxDKR0Hc//4Q5BEfkDiQKuvdY3dQijLmq9F0JNtMgn6rYjYccW5DxBwc5WH7TOlWKEVRiR7gSbVj6RrVara0hrzpBnxhiR8KeV5hKH2mhgSR+is/+RdTcvD7OAByVoRiesmWFHJr1y+LdZhRPHm8rppANuNIg52d4gQ/5u0qZcJGByU2/n7YPjLuueu/MeuP0gzr1K1NqPYYLTcVDT9Dab9OfYtegoc2Jh29lxfmJ3MEbCW6UhDIGzTpm81NX25XcTRih/vwNeW2HjKLwJfZMyvH1ugok1wACOABuVwO7UmcWuAAAA",
+          waiting: ["おなかぺこぺこですにゃ！", "いいにおいですにゃ！", "がんばってですにゃ！", "わくわくですにゃ！"],
+          correct: ["やったですにゃ！", "きれいにのったですにゃ！", "おいしそうですにゃ！", "その調子ですにゃ！"],
+          wrong: "だいじょうぶですにゃ、もう一回！",
+          shown: "焼き直しで、また会えるですにゃ！",
+          lastOne: "あと1枚ですにゃ！",
+          complete: "できたですにゃ！",
+          thanks: "ありがとうですにゃ！いただきますですにゃ！"
+        }
+      };
+      function customerForDate(dateStr2) {
+        var p = dateStr2.split("-");
+        var days = Math.floor(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])) / 86400000);
+        return days % 2 === 0 ? CUSTOMERS.leon : CUSTOMERS.kotta;
+      }
+      function customerById(id) { return CUSTOMERS[id] || null; }
+
+      /* 文ID: "ステージ番号-文番号" */
+      function sentenceById(id) {
+        var p = id.split("-");
+        var st = STAGES[Number(p[0])];
+        var s = st.sentences[Number(p[1])];
+        return { id: id, stage: Number(p[0]), index: Number(p[1]), jp: s[0], words: s[1].split(" "), verb: s[2] };
+      }
+      function enText(words) {
+        return words.join(" ").replace(/ ([.?])$/, "$1");
+      }
+      /* タイル表示: 先頭の単語だけ大文字だと答えが分かってしまうので、
+         トレイでは小文字にする。並べた文の先頭に置いたタイルだけ
+         自動で大文字にして、「文の最初は大文字」の形は保つ。
+         I や English など、位置に関係なく大文字の単語はそのまま */
+      var ALWAYS_CAPITAL = { I: 1, English: 1, Japanese: 1, Japan: 1, Kyoto: 1, Miori: 1, TV: 1 };
+      function tileText(word, sentenceStart) {
+        if (ALWAYS_CAPITAL[word]) return word;
+        var head = word.charAt(0);
+        return (sentenceStart ? head.toUpperCase() : head.toLowerCase()) + word.slice(1);
+      }
+
+      /* ================= 動詞の形と、まちがいタイル =================
+         並べ替えだけだと「play / plays どちらか」を選ぶ場面がないので、
+         正しい形に加えて、間違った形のタイルを混ぜる。
+         使わないタイルが残る形にして、形そのものを選ばせる。
+
+         難しさは段階制にする。
+         レベル1（新しい単元の最初の日・まだ習っていない単元の自由練習）:
+           今まで通り、形の対比が分かりやすいタイルで覚える。
+           例: went に対して go、studies に対して study / studys
+         レベル2（復習・焼き直し・まぜこぜ注文・習った単元の自由練習）:
+           実際にやりそうな間違いのタイルにする。存在しない単語だけでは
+           見た目で外せてしまうので、be動詞との混同（went / was / goes）、
+           時制の混同（is playing に対して is plays / is played）、
+           助動詞の混同（Did you go? に対して do / went）などを混ぜる。
+           まだ習っていない文法の形は、紛らわしさのためだけには出さない
+           （過去形を習う前に played を混ぜる、などはしない）。 */
+      function thirdForm(base) {
+        if (base === "have") return "has";
+        if (/[^aeiou]y$/.test(base)) return base.slice(0, -1) + "ies";
+        if (/(s|x|z|ch|sh|o)$/.test(base)) return base + "es";
+        return base + "s";
+      }
+      /* s を付けるだけの、ありがちな間違い形（studys / watchs / haves など） */
+      function wrongThirdForm(base) {
+        return base + "s";
+      }
+      var BASE_FROM_THIRD = {
+        likes: "like", plays: "play", studies: "study", watches: "watch", reads: "read",
+        sings: "sing", cooks: "cook", drinks: "drink", teaches: "teach", runs: "run",
+        speaks: "speak", eats: "eat", walks: "walk", has: "have", goes: "go",
+        washes: "wash", fixes: "fix", tries: "try", carries: "carry", gets: "get",
+        practices: "practice", writes: "write", swims: "swim"
+      };
+      var BE_ALT = { am: "is", is: "are", are: "is", was: "were", were: "was" };
+      var BASE_FROM_ING = {
+        studying: "study", cooking: "cook", playing: "play", watching: "watch",
+        singing: "sing", sleeping: "sleep", reading: "read", running: "run",
+        making: "make", raining: "rain", dancing: "dance", listening: "listen"
+      };
+      /* レベル1用。read（過去形）は原形も read で同じ綴りなので、
+         対比になる reads（今の he / she の形）を混ぜる */
+      var BASE_FROM_PAST = {
+        played: "play", cooked: "cook", watched: "watch", studied: "study",
+        ate: "eat", went: "go", read: "reads", saw: "see", came: "come", made: "make"
+      };
+      var IRREGULAR_PAST = {
+        eat: "ate", go: "went", see: "saw", come: "came", make: "made",
+        run: "ran", sleep: "slept", sing: "sang", read: "read", swim: "swam",
+        get: "got", have: "had", do: "did", write: "wrote", speak: "spoke",
+        teach: "taught", drink: "drank"
+      };
+      function pastForm(base) {
+        if (/[^aeiou]y$/.test(base)) return base.slice(0, -1) + "ied";
+        if (/e$/.test(base)) return base + "d";
+        return base + "ed";
+      }
+      function pastFormOf(base) {
+        return IRREGULAR_PAST[base] || pastForm(base);
+      }
+      function hasWord(sent, w) {
+        return sent.words.some(function (x) { return x.toLowerCase() === w; });
+      }
+      /* その文法をもう習ったか。レベル2でも、未習の形は混ぜないための判定 */
+      function knowsStage(stageIdx) {
+        if (state.clearedAll) return true;
+        if (stageIdx < state.stage) return true;
+        return stageIdx === state.stage && !state.introPending;
+      }
+      /* 主語の種類。今の形（原形か s 付きか）や was / were、do / does の選択に使う */
+      function subjectKind(sent) {
+        var first = sent.words[0].toLowerCase();
+        if (first === "he" || first === "she" || first === "it") return "third";
+        if (first === "they" || first === "we" || first === "you") return "plural";
+        if (first === "i") return "i";
+        /* My sister / My name など、文頭が代名詞でない主語は三人称単数として扱う */
+        return "third";
+      }
+      /* 疑問文では主語が助動詞の次に来る（Does she ...? / Can you ...?） */
+      function questionSubjectKind(sent) {
+        var second = (sent.words[1] || "").toLowerCase();
+        if (second === "he" || second === "she" || second === "it") return "third";
+        if (second === "they" || second === "we" || second === "you") return "plural";
+        if (second === "i") return "i";
+        return subjectKind(sent);
+      }
+      function presentFormOf(base, kind) {
+        return kind === "third" ? thirdForm(base) : base;
+      }
+      function pastBeFor(kind) {
+        return kind === "plural" ? "were" : "was";
+      }
+      /* 主語に合った今の be動詞。be動詞との混同タイルは、
+         主語に合っているのに文の形がちがう、という紛らわしさにする */
+      function presentBeFor(kind) {
+        if (kind === "i") return "am";
+        return kind === "plural" ? "are" : "is";
+      }
+      function doFormFor(kind) {
+        return kind === "third" ? "does" : "do";
+      }
+      /* この文に混ぜる、まちがいタイルの単語。level 1: 1〜2枚 / level 2: 2〜3枚 */
+      function distractorWords(sent, level) {
+        var verb = sent.words[sent.verb].toLowerCase();
+        var out = [];
+        if (level !== 2) {
+          if (sent.stage === 0 || sent.stage === 1) {
+            if (BE_ALT[verb]) out.push(BE_ALT[verb]);
+          } else if (sent.stage === 2) {
+            /* I / you / we / they は s なし。s 付きを混ぜる */
+            out.push(thirdForm(verb));
+          } else if (sent.stage === 3) {
+            var base1 = BASE_FROM_THIRD[verb];
+            if (base1) {
+              out.push(base1); /* 原形のまま（s を忘れた形） */
+              var wrong1 = wrongThirdForm(base1);
+              if (wrong1 !== verb) out.push(wrong1); /* studys / watchs / haves など */
+            }
+          } else if (sent.stage === 4) {
+            /* 動詞の s 付きと、do / does の取り違え、両方を混ぜる */
+            out.push(thirdForm(verb));
+            out.push(hasWord(sent, "does") ? "do" : "does");
+          } else if (sent.stage === 5 || sent.stage === 8) {
+            /* can / will / be going to の次は原形。s 付きを混ぜる */
+            out.push(thirdForm(verb));
+          } else if (sent.stage === 6) {
+            if (BASE_FROM_ING[verb]) out.push(BASE_FROM_ING[verb]);
+          } else if (sent.stage === 7) {
+            if (hasWord(sent, "did")) out.push(pastFormOf(verb)); /* did の次は原形 */
+            else if (BE_ALT[verb]) out.push(BE_ALT[verb]);
+            else if (BASE_FROM_PAST[verb]) out.push(BASE_FROM_PAST[verb]);
+          }
+        } else if (sent.stage === 0 || sent.stage === 1) {
+          /* be動詞: 別の be動詞に加えて、過去形を習っていれば時制の混同も。
+             まだなら am / are / is の3択にして、主語との対応を選ばせる */
+          out.push(BE_ALT[verb]);
+          if (knowsStage(7)) {
+            out.push(verb === "are" ? "were" : "was");
+          } else {
+            ["am", "are", "is"].forEach(function (w) {
+              if (w !== verb && w !== BE_ALT[verb]) out.push(w);
+            });
+          }
+        } else if (sent.stage === 2) {
+          /* 一般動詞: s 付きに加えて、be動詞の混同（I is play）と、
+             過去形を習ったあとは時制の混同（I played）を文ごとに替える */
+          out.push(thirdForm(verb));
+          if (knowsStage(7) && sent.index % 2 === 0) out.push(pastFormOf(verb));
+          else out.push(presentBeFor(subjectKind(sent)));
+        } else if (sent.stage === 3) {
+          /* 三単現: 原形と綴りの間違いに加えて、be動詞の混同（She is study）。
+             過去形を習ったあとは、文ごとに時制の混同（She studied）とも替える */
+          var base3 = BASE_FROM_THIRD[verb];
+          if (base3) {
+            out.push(base3);
+            var wrong3 = wrongThirdForm(base3);
+            if (wrong3 !== verb) out.push(wrong3);
+            /* read のように過去形と原形が同じ綴りの動詞は、be動詞の混同にする */
+            if (knowsStage(7) && sent.index % 2 === 0 && pastFormOf(base3) !== base3) out.push(pastFormOf(base3));
+            else out.push("is");
+          }
+        } else if (sent.stage === 4) {
+          /* 疑問文・否定文: s 付きと do / does の取り違えに加えて、
+             be動詞の混同（Is she play? / She is not play）も混ぜる */
+          out.push(thirdForm(verb));
+          out.push(hasWord(sent, "does") ? "do" : "does");
+          out.push(presentBeFor(sent.words[sent.words.length - 1] === "?"
+            ? questionSubjectKind(sent) : subjectKind(sent)));
+        } else if (sent.stage === 5) {
+          /* can: s 付きに加えて、疑問文は do / does との混同
+             （Does she cook? は今の文）、肯定・否定は be動詞の混同（She is sing） */
+          out.push(thirdForm(verb));
+          if (sent.words[sent.words.length - 1] === "?") {
+            out.push(doFormFor(questionSubjectKind(sent)));
+          } else {
+            out.push(presentBeFor(subjectKind(sent)));
+          }
+        } else if (sent.stage === 6) {
+          /* 現在進行形: 原形（is play）はレベル1で卒業。
+             レベル2は is plays / is played のような、形の取り違えを選ばせる */
+          var base6 = BASE_FROM_ING[verb];
+          if (base6) {
+            out.push(thirdForm(base6));
+            out.push(pastFormOf(base6));
+          }
+        } else if (sent.stage === 7) {
+          if (hasWord(sent, "did")) {
+            /* did の疑問・否定: 過去形のまま（Did you went?）と、
+               今の文になる do（Do you go?）の両方を混ぜる */
+            out.push(pastFormOf(verb));
+            out.push("do");
+          } else if (BE_ALT[verb]) {
+            /* 過去の be動詞: 主語の取り違えと、今の be動詞（時制の混同） */
+            out.push(BE_ALT[verb]);
+            out.push(verb === "were" ? "are" : subjectKind(sent) === "i" ? "am" : "is");
+          } else {
+            /* 過去形: be動詞の混同（She was to school）と、今の形（She goes）。
+               go / went の対比だけでは選べてしまうので、原形は出さない */
+            var base7 = verb === "read" ? "read" : BASE_FROM_PAST[verb];
+            if (base7) {
+              out.push(pastBeFor(subjectKind(sent)));
+              out.push(presentFormOf(base7, subjectKind(sent)));
+            }
+          }
+        } else if (sent.stage === 8) {
+          /* 未来: s 付きに加えて、疑問・否定は do / does との混同（今の文）、
+             肯定文は was との混同（I was study tomorrow / She was going to ...） */
+          out.push(thirdForm(verb));
+          if (sent.words[sent.words.length - 1] === "?") {
+            out.push(doFormFor(questionSubjectKind(sent)));
+          } else if (hasWord(sent, "not")) {
+            out.push(doFormFor(subjectKind(sent)));
+          } else {
+            out.push(pastBeFor(subjectKind(sent)));
+          }
+        }
+        var inSentence = sent.words.map(function (w) { return w.toLowerCase(); });
+        return out.filter(function (w, i) {
+          return w && inSentence.indexOf(w) < 0 && out.indexOf(w) === i;
+        });
+      }
+      /* 出題の難しさ。新しい単元の最初の日だけレベル1で、
+         復習・焼き直し・まぜこぜ注文・習った単元の自由練習はレベル2。
+         同じ単元の2日目以降の新しい文もレベル2に上がる */
+      function difficultyFor(item, session, sent) {
+        var isMixed = (session.mode === "free" && (session.freeStage === null || session.freeStage === undefined)) ||
+          (session.mode === "daily" && session.clearedAtStart && item.kind === "new");
+        if (isMixed) return 2;
+        if (item.kind === "review" || item.kind === "retry") return 2;
+        if (session.mode === "free") return knowsStage(sent.stage) ? 2 : 1;
+        /* 今日の注文の新しい文。firstDayStage がない古い途中のセッションは、
+           途中で急に難しくならないようレベル1のままにする */
+        return session.firstDayStage === false ? 2 : 1;
+      }
+      /* 間違えたとき・正解のときに見せる、形のひとこと */
+      function formNote(sent) {
+        var verb = sent.words[sent.verb];
+        var lower = verb.toLowerCase();
+        if (sent.stage === 3) {
+          var base = BASE_FROM_THIRD[lower];
+          if (!base) return "";
+          if (lower === "has") return "have は has に変身するよ。haves じゃないし、is も付けないよ。";
+          if (/ies$/.test(lower)) return base + " は y を i に変えて " + lower + "。" + wrongThirdForm(base) + " じゃないし、is も付けないよ。";
+          if (/(ches|shes|xes|oes)$/.test(lower)) return base + " は es を付けて " + lower + "。" + wrongThirdForm(base) + " じゃないし、is も付けないよ。";
+          return "he / she の文は動詞に s。" + base + " → " + lower + " だよ。is は付けないよ。";
+        }
+        if (sent.stage === 4) {
+          if (hasWord(sent, "does")) {
+            return "s は does に引っ越し済み。動詞は原形 " + lower + " のままだよ（" + thirdForm(lower) + " にしないし、be動詞でもないよ）。";
+          }
+          return "I / you / we / they は do。動詞も原形 " + lower + " だよ。be動詞じゃないよ。";
+        }
+        if (sent.stage === 2) return "I / you / we / they の文は、動詞に s をつけないよ。" + lower + " のままだね。be動詞も付けないよ。";
+        if (sent.stage === 0 || sent.stage === 1) {
+          return knowsStage(7)
+            ? "主語に合わせて am / are / is を選ぶよ。was / were は過去形だよ。"
+            : "主語に合わせて am / are / is を選ぶよ。";
+        }
+        if (sent.stage === 5) return "can の次は動詞の原形 " + lower + "。s はつけないし、can を be動詞に変えないよ。";
+        if (sent.stage === 6) {
+          var base6 = BASE_FROM_ING[lower];
+          if (!base6) return "be動詞 ＋ 動詞ing で「〜している」。" + lower + " の形だよ。";
+          return "be動詞 ＋ " + lower + " で「〜している」。" +
+            thirdForm(base6) + " や " + pastFormOf(base6) + " の形は、ここでは使わないよ。";
+        }
+        if (sent.stage === 7) {
+          if (hasWord(sent, "did")) return "過去のしるしは did が持ってるよ。動詞は原形 " + lower + " のままだよ。do にすると今の文になっちゃうよ。";
+          if (BE_ALT[lower]) return "過去の be動詞は was / were。主語に合わせて選ぶよ。今の文の am / are / is とはちがうよ。";
+          var base7 = lower === "read" ? "read" : BASE_FROM_PAST[lower];
+          if (!base7) return "過去の文は動詞が過去形 " + lower + " だよ。";
+          return lower + " が " + base7 + " の過去形だよ。was / were は be動詞の過去形（〜でした）で、" +
+            base7 + " の代わりにはならないよ。今の文なら " + presentFormOf(base7, subjectKind(sent)) + " だね。";
+        }
+        if (sent.stage === 8) {
+          if (hasWord(sent, "going")) return "be going to の次は動詞の原形 " + lower + " だよ。was / were going to にすると過去の話になっちゃうよ。";
+          return "will の次は動詞の原形 " + lower + " だよ。was / were に変えたり、do / does の文にしたりしないよ。";
+        }
+        return "";
+      }
+      /* 文の「形」のパターン。新しい文を選ぶときに形が偏らないようにし、
+         進級判定でも「その形を実際に解いたか」を見るために使う。
+         例: be動詞の疑問文・否定文のステージで、否定文だけ解いて
+         疑問文を一度も解かないまま進んでしまう、を防ぐ */
+      function sentencePattern(sent) {
+        var verb = sent.words[sent.verb].toLowerCase();
+        var isQuestion = sent.words[sent.words.length - 1] === "?";
+        if (sent.stage === 1) {
+          return isQuestion ? "s1-q" : "s1-neg";
+        }
+        if (sent.stage === 3) {
+          if (verb === "has") return "s3-has";
+          if (/ies$/.test(verb)) return "s3-ies";
+          if (/(ches|shes|xes|oes)$/.test(verb)) return "s3-es";
+          return "s3-s";
+        }
+        if (sent.stage === 4) {
+          var aux = hasWord(sent, "does") ? "does" : "do";
+          var kind = isQuestion ? "q" : "neg";
+          return "s4-" + aux + "-" + kind;
+        }
+        if (sent.stage === 5) {
+          if (isQuestion) return "s5-q";
+          return hasWord(sent, "cannot") ? "s5-neg" : "s5-aff";
+        }
+        if (sent.stage === 6) {
+          if (isQuestion) return "s6-q";
+          return hasWord(sent, "not") ? "s6-neg" : "s6-aff";
+        }
+        if (sent.stage === 7) {
+          if (isQuestion) return "s7-q";
+          if (hasWord(sent, "not")) return "s7-neg";
+          return (hasWord(sent, "was") || hasWord(sent, "were")) ? "s7-be" : "s7-past";
+        }
+        if (sent.stage === 8) {
+          if (hasWord(sent, "going")) return "s8-going";
+          if (isQuestion) return "s8-will-q";
+          return hasWord(sent, "not") ? "s8-will-neg" : "s8-will";
+        }
+        return "stage" + sent.stage;
+      }
+      /* 新しい文はこの順に形を回して選ぶので、5文なら
+         疑問文・否定文のような大事な形が必ず入る */
+      var PATTERN_ORDER = {
+        1: ["s1-q", "s1-neg"],
+        3: ["s3-s", "s3-ies", "s3-es", "s3-has"],
+        4: ["s4-does-q", "s4-does-neg", "s4-do-q", "s4-do-neg"],
+        5: ["s5-aff", "s5-q", "s5-neg"],
+        6: ["s6-aff", "s6-q", "s6-neg"],
+        7: ["s7-past", "s7-be", "s7-q", "s7-neg"],
+        8: ["s8-will", "s8-going", "s8-will-q", "s8-will-neg"]
+      };
+      var PATTERN_LABELS = {
+        "s1-q": "疑問文", "s1-neg": "否定文",
+        "s3-s": "動詞に s", "s3-ies": "studies の形", "s3-es": "watches の形", "s3-has": "has の形",
+        "s4-does-q": "does の疑問文", "s4-does-neg": "does の否定文",
+        "s4-do-q": "do の疑問文", "s4-do-neg": "do の否定文",
+        "s5-aff": "can の文", "s5-q": "can の疑問文", "s5-neg": "cannot の文",
+        "s6-aff": "〜している文", "s6-q": "〜している疑問文", "s6-neg": "〜していない文",
+        "s7-past": "過去形の文", "s7-be": "was / were の文", "s7-q": "過去の疑問文", "s7-neg": "過去の否定文",
+        "s8-will": "will の文", "s8-going": "be going to の文",
+        "s8-will-q": "will の疑問文", "s8-will-neg": "will の否定文"
+      };
+      /* orderedIds の順を保ちながら、パターンが偏らないように count 文選ぶ */
+      function pickByPattern(orderedIds, count, stageIdx) {
+        var order = PATTERN_ORDER[stageIdx];
+        if (!order) return orderedIds.slice(0, count);
+        var picked = [];
+        var round = 0;
+        while (picked.length < count && round < 10) {
+          var progressed = false;
+          for (var i = 0; i < order.length && picked.length < count; i++) {
+            var candidates = orderedIds.filter(function (id) {
+              return picked.indexOf(id) < 0 && sentencePattern(sentenceById(id)) === order[i];
+            });
+            if (candidates.length) {
+              picked.push(candidates[0]);
+              progressed = true;
+            }
+          }
+          if (!progressed) break;
+          round += 1;
+        }
+        if (picked.length < count) {
+          orderedIds.forEach(function (id) {
+            if (picked.length < count && picked.indexOf(id) < 0) picked.push(id);
+          });
+        }
+        return picked;
+      }
+
+      /* ================= 状態 =================
+         記録はこの開き方の中だけに保存される。LINEの中で開いたときと
+         ショートカットからSafariで開いたときでは保存場所が別々で、
+         LINE側は消えてしまうことがある（ルナで実際に起きた）。
+         対策として、記録は2つ目のキーとIndexedDBにも写しを置き
+         （どちらか片方が残れば戻る）、永続保存をブラウザに頼み、
+         「おうちの人へ」画面で引き継ぎコードを書き出して
+         手で移したり戻したりできるようにする。 */
+      var SAVE_KEY = "kogepan-sandwich-v1";
+      var BACKUP_KEY = "kogepan-sandwich-v1-backup";
+      function defaultState() {
+        return {
+          stage: 0,               // 現在の文法ステージ 0..8
+          clearedAll: false,      // 全ステージクリア
+          introPending: true,     // 新ステージの例文・ヒントをまだ見ていない
+          stageUsed: [],          // 現在ステージで出題済みの文ID（丸暗記防止）
+          /* 現在ステージで新しい文を何文・どの形まで解いたか。
+             進級は「今日の新しい文が少し解けた」だけでは決めず、
+             累計と形のカバーを見て決める */
+          stageProgress: { stage: 0, total: 0, firstTry: 0, patterns: {} },
+          stageNotice: "",        // 形を解かないまま進んでいたときの戻り先ステージ名
+          progressVersion: 2,     // 出題配分・進級判定の版（旧記録の移行判定用）
+          items: {},              // 文ID -> {due:"YYYY-MM-DD", step:0..2, retry:bool}
+          session: null,          // 今日の途中経過
+          doneDate: "",           // 最後に1日分を終えた日
+          days: 0,                // 工房を開いた日数
+          collection: [],         // {date, name, layers:[具材ID], stageName, score, total}
+          lastSaved: ""
+        };
+      }
+      function sanitizeState(parsed) {
+        var s = defaultState();
+        if (!parsed || typeof parsed !== "object") return s;
+        for (var k in s) if (parsed[k] !== undefined) s[k] = parsed[k];
+        if (typeof s.stage !== "number" || s.stage < 0) s.stage = 0;
+        if (s.stage > STAGES.length - 1) s.stage = STAGES.length - 1;
+        s.clearedAll = !!s.clearedAll;
+        s.introPending = !!s.introPending;
+        if (!Array.isArray(s.stageUsed)) s.stageUsed = [];
+        if (!s.items || typeof s.items !== "object" || Array.isArray(s.items)) s.items = {};
+        if (!s.session || typeof s.session !== "object") s.session = null;
+        if (typeof s.doneDate !== "string") s.doneDate = "";
+        if (typeof s.days !== "number" || s.days < 0) s.days = 0;
+        if (!Array.isArray(s.collection)) s.collection = [];
+        if (typeof s.lastSaved !== "string") s.lastSaved = "";
+        if (!s.stageProgress || typeof s.stageProgress !== "object" || Array.isArray(s.stageProgress) ||
+            typeof s.stageProgress.total !== "number" || typeof s.stageProgress.firstTry !== "number" ||
+            !s.stageProgress.patterns || typeof s.stageProgress.patterns !== "object") {
+          s.stageProgress = { stage: s.stage, total: 0, firstTry: 0, patterns: {} };
+        }
+        if (typeof s.stageNotice !== "string") s.stageNotice = "";
+        /* 旧版の記録は、出題配分と進級判定を直した形へ移行する。
+           引き継ぎコードで旧記録を取り込んだときも同じ扱い */
+        if (parsed.progressVersion !== 2) migrateOldState(s);
+        s.progressVersion = 2;
+        return s;
+      }
+      function emptyStageProgress(stageIdx) {
+        return { stage: stageIdx, total: 0, firstTry: 0, patterns: {} };
+      }
+      /* 復習予定に入っている文から、そのステージで解いた新しい文を数え直す。
+         焼き直し待ち（retry）は一発正解ではなかった文として数える */
+      function progressFromItems(s, stageIdx) {
+        var progress = emptyStageProgress(stageIdx);
+        for (var id in s.items) {
+          var sent;
+          try { sent = sentenceById(id); } catch (e) { continue; }
+          if (sent.stage !== stageIdx) continue;
+          progress.total += 1;
+          if (!s.items[id].retry) progress.firstTry += 1;
+          var pattern = sentencePattern(sent);
+          progress.patterns[pattern] = (progress.patterns[pattern] || 0) + 1;
+        }
+        return progress;
+      }
+      function missingPatterns(stageIdx, progress) {
+        var order = PATTERN_ORDER[stageIdx] || [];
+        return order.filter(function (pattern) {
+          return !progress || !progress.patterns[pattern];
+        });
+      }
+      /* 旧版では、復習・焼き直しが多い日に新しい文が3文まで減り、
+         その3文が解ければ次のステージへ進んでいた。そのため
+         be動詞の疑問文を一度も解かないまま進むことがあった。
+         旧記録で「1日で進んだのに、前のステージの文が少ない／
+         大事な形が抜けている」場合は、記録やコレクションは消さずに
+         そのステージへ戻して、形を一通り解いてから進めるようにする */
+      function migrateOldState(s) {
+        /* まだ1文も答えていない今日の注文は、新しい配分で作り直せるよう外す。
+           答えた分がある注文はそのまま続ける */
+        if (s.session && !s.session.pos) s.session = null;
+        s.stageNotice = "";
+        if (!s.clearedAll && s.stage > 0 && s.introPending && !s.session) {
+          var prev = s.stage - 1;
+          var prevProgress = progressFromItems(s, prev);
+          var prevDays = s.collection.filter(function (c) {
+            return c && c.stageName === STAGES[prev].name;
+          }).length;
+          var insufficient = prevProgress.total < 4 || missingPatterns(prev, prevProgress).length > 0;
+          if (insufficient && prevDays <= 1) {
+            s.stage = prev;
+            s.introPending = true;
+            s.stageUsed = Object.keys(s.items).filter(function (id) {
+              try { return sentenceById(id).stage === prev; } catch (e) { return false; }
+            });
+            s.stageProgress = prevProgress;
+            s.stageNotice = STAGES[prev].name;
+            return;
+          }
+        }
+        s.stageProgress = s.clearedAll
+          ? emptyStageProgress(s.stage)
+          : progressFromItems(s, s.stage);
+      }
+      /* まだ何も記録されていない状態か。写しから戻すかどうかの判定に使う */
+      function isPristine(s) {
+        return !s.collection.length && !Object.keys(s.items).length &&
+          !s.days && !s.stage && !s.clearedAll && !s.session && !s.doneDate;
+      }
+      var state = loadState();
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(SAVE_KEY);
+          var s = raw ? sanitizeState(JSON.parse(raw)) : defaultState();
+          if (isPristine(s)) {
+            var rawBackup = localStorage.getItem(BACKUP_KEY);
+            if (rawBackup) {
+              var fromBackup = sanitizeState(JSON.parse(rawBackup));
+              if (!isPristine(fromBackup)) s = fromBackup;
+            }
+          }
+          return s;
+        } catch (e) { return defaultState(); }
+      }
+      /* IndexedDBへの写し。読み戻しは非同期で、最初のsave()より後に終わる。
+         確認が終わる前に空の状態で写しを上書きしないよう、
+         写しへの書き込みは確認完了後からにする */
+      var idbChecked = false;
+      var userReset = false;
+      function idbMirror(json) {
+        try {
+          var req = indexedDB.open("kogepanSandwich", 1);
+          req.onupgradeneeded = function () { req.result.createObjectStore("kv"); };
+          req.onsuccess = function () {
+            try { req.result.transaction("kv", "readwrite").objectStore("kv").put(json, "state"); } catch (e) {}
+          };
+        } catch (e) {}
+      }
+      function save(keepTimestamp) {
+        try {
+          if (!keepTimestamp) {
+            var now = new Date();
+            state.lastSaved = pad(now.getHours()) + ":" + pad(now.getMinutes());
+          }
+          var json = JSON.stringify(state);
+          try { localStorage.setItem(SAVE_KEY, json); } catch (e) {}
+          try { localStorage.setItem(BACKUP_KEY, json); } catch (e) {}
+          if (idbChecked) idbMirror(json);
+        } catch (e) {}
+      }
+      (function restoreFromIdb() {
+        function finish() { idbChecked = true; save(true); }
+        try {
+          if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+        } catch (e) {}
+        try {
+          var req = indexedDB.open("kogepanSandwich", 1);
+          req.onupgradeneeded = function () { req.result.createObjectStore("kv"); };
+          req.onerror = finish;
+          req.onsuccess = function () {
+            try {
+              var get = req.result.transaction("kv", "readonly").objectStore("kv").get("state");
+              get.onerror = finish;
+              get.onsuccess = function () {
+                try {
+                  if (get.result && !userReset && isPristine(state)) {
+                    var fromIdb = sanitizeState(JSON.parse(get.result));
+                    if (!isPristine(fromIdb)) {
+                      state = fromIdb;
+                      if (view === "home") renderHome();
+                    }
+                  }
+                } catch (e) {}
+                finish();
+              };
+            } catch (e) { finish(); }
+          };
+        } catch (e) { finish(); }
+      })();
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      function dateStr(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+      function todayStr() { return dateStr(new Date()); }
+      function addDaysStr(base, days) {
+        var p = base.split("-");
+        var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]) + days);
+        return dateStr(d);
+      }
+      function fmtDate(s) {
+        var p = s.split("-");
+        return Number(p[1]) + "月" + Number(p[2]) + "日";
+      }
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      /* 期限が来ている復習・焼き直し（焼き直し優先、古い順） */
+      function dueItems() {
+        var today = todayStr();
+        var list = [];
+        for (var id in state.items) {
+          var it = state.items[id];
+          if (it.due <= today) list.push({ id: id, due: it.due, retry: !!it.retry });
+        }
+        list.sort(function (a, b) {
+          if (a.retry !== b.retry) return a.retry ? -1 : 1;
+          return a.due < b.due ? -1 : a.due > b.due ? 1 : 0;
+        });
+        return list;
+      }
+
+      /* ================= 音 ================= */
+      var audioCtx = null;
+      function ensureAudio() {
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          return audioCtx;
+        } catch (e) { return null; }
+      }
+      function playTone(ctx, freq, delay, duration, type, volume, slideTo) {
+        var t0 = ctx.currentTime + delay;
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t0);
+        if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t0 + duration);
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(volume, t0 + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(t0); osc.stop(t0 + duration + 0.05);
+      }
+      function playCorrectSound() {
+        var ctx = ensureAudio(); if (!ctx) return;
+        playTone(ctx, 1318.5, 0, 0.22, "sine", 0.16);
+        playTone(ctx, 1760, 0.09, 0.5, "sine", 0.18);
+        playTone(ctx, 3520, 0.09, 0.3, "sine", 0.045);
+      }
+      function playWrongSound() {
+        var ctx = ensureAudio(); if (!ctx) return;
+        playTone(ctx, 233.1, 0, 0.28, "triangle", 0.16, 220);
+        playTone(ctx, 185, 0.16, 0.45, "triangle", 0.16, 174.6);
+      }
+      /* スタンプを押す「ぽんっ」 */
+      function playStampSound() {
+        var ctx = ensureAudio(); if (!ctx) return;
+        playTone(ctx, 392, 0.45, 0.16, "sine", 0.2, 262);
+        playTone(ctx, 1046.5, 0.52, 0.4, "sine", 0.1);
+      }
+      function speak(text) {
+        try {
+          if (!("speechSynthesis" in window)) { toast("音声、出ないみたい。ごめんね"); return; }
+          window.speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(text);
+          u.lang = "en-US"; u.rate = 0.85;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+
+      /* ================= 絵 ================= */
+      /* こげぱん：半目のぼそっと感は残しつつ、少しやわらかい顔つき。
+         mood: 1基本 2目が開く 3うれしい（小さなキラッとひとつ） */
+      function characterSVG(mood, size) {
+        var eyes, mouth, extra = "";
+        if (mood === 1) {
+          /* 半目＋小さなほほえみ */
+          eyes = '<path d="M57 89 q13 -6 26 0" stroke="#2e1c0e" stroke-width="4.5" fill="none" stroke-linecap="round"/>' +
+                 '<path d="M117 89 q13 -6 26 0" stroke="#2e1c0e" stroke-width="4.5" fill="none" stroke-linecap="round"/>' +
+                 '<circle cx="70" cy="97" r="3.6" fill="#2e1c0e"/><circle cx="130" cy="97" r="3.6" fill="#2e1c0e"/>';
+          mouth = '<path d="M92 120 q8 4 16 0" stroke="#2e1c0e" stroke-width="4" fill="none" stroke-linecap="round"/>';
+        } else if (mood === 2) {
+          eyes = '<path d="M58 86 q12 -7 24 -1" stroke="#2e1c0e" stroke-width="4.5" fill="none" stroke-linecap="round"/>' +
+                 '<path d="M118 85 q12 -6 24 1" stroke="#2e1c0e" stroke-width="4.5" fill="none" stroke-linecap="round"/>' +
+                 '<circle cx="70" cy="95" r="4.2" fill="#2e1c0e"/><circle cx="130" cy="95" r="4.2" fill="#2e1c0e"/>';
+          mouth = '<path d="M91 120 q9 5 18 0" stroke="#2e1c0e" stroke-width="4" fill="none" stroke-linecap="round"/>';
+        } else {
+          /* 目が開いて、小さく笑う。キラッとひとつだけ */
+          eyes = '<circle cx="70" cy="93" r="5" fill="#2e1c0e"/><circle cx="130" cy="93" r="5" fill="#2e1c0e"/>' +
+                 '<path d="M57 82 q13 -8 26 -2" stroke="#2e1c0e" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+                 '<path d="M117 80 q13 -6 26 2" stroke="#2e1c0e" stroke-width="4" fill="none" stroke-linecap="round"/>';
+          mouth = '<path d="M90 118 q10 7 20 0" stroke="#2e1c0e" stroke-width="4" fill="none" stroke-linecap="round"/>';
+          extra = '<path d="M166 34 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z" fill="#f2c94c"/>';
+        }
+        return '<svg width="' + size + '" height="' + Math.round(size * 0.85) + '" viewBox="0 0 200 170" role="img" aria-label="こげぱん">' +
+          extra +
+          '<g transform="rotate(-.7 100 96)">' +
+          '<ellipse cx="100" cy="94" rx="76" ry="62" fill="#54371f"/>' +
+          '<ellipse cx="100" cy="57" rx="60" ry="31" fill="#38220f"/>' +
+          '<ellipse cx="140" cy="76" rx="17" ry="11" fill="#2e1c0e" opacity=".5" transform="rotate(18 140 76)"/>' +
+          '<ellipse cx="66" cy="114" rx="10" ry="7" fill="#a06a45" opacity=".65"/>' +
+          '<ellipse cx="134" cy="114" rx="10" ry="7" fill="#a06a45" opacity=".65"/>' +
+          eyes + mouth +
+          /* 腕は少しだけ持ち上げる */
+          '<path d="M29 104 q-12 10 -8 22" stroke="#38220f" stroke-width="7" fill="none" stroke-linecap="round"/>' +
+          '<path d="M171 104 q12 10 8 22" stroke="#38220f" stroke-width="7" fill="none" stroke-linecap="round"/>' +
+          '<path d="M77 152 q-3 10 9 10" stroke="#38220f" stroke-width="7" fill="none" stroke-linecap="round"/>' +
+          '<path d="M123 152 q3 10 -9 10" stroke="#38220f" stroke-width="7" fill="none" stroke-linecap="round"/>' +
+          "</g></svg>";
+      }
+      /* 具材1枚の断面。具材ごとに形を変えて、積み上がりが見て分かるようにする */
+      function ingredientBand(id, x, y, w, h) {
+        var ing = ingredientById(id);
+        var cy = y + h / 2;
+        var s = "";
+        function circles(fill, stroke, r, fracs) {
+          return fracs.map(function (f) {
+            return '<circle cx="' + (x + w * f) + '" cy="' + cy + '" r="' + r + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.6"/>';
+          }).join("");
+        }
+        if (id === "lettuce") {
+          /* 波打つレタスの葉 */
+          var seg = 6, step = w / seg, d = "M" + x + " " + (y + h * 0.35);
+          for (var i = 0; i < seg; i++) {
+            d += " q" + (step / 2) + " " + (-h * 0.75) + " " + step + " 0";
+          }
+          d += " l0 " + (h * 0.35);
+          for (var j = 0; j < seg; j++) {
+            d += " q" + (-step / 2) + " " + (h * 0.7) + " " + (-step) + " 0";
+          }
+          s = '<path d="' + d + ' Z" fill="#8fbf6a" stroke="#6da34c" stroke-width="2"/>';
+        } else if (id === "egg") {
+          s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (h / 2) + '" fill="#fdf0b8" stroke="#d9a41f" stroke-width="2"/>' +
+            circles("#f59e0b", "#d97706", h * 0.34, [0.26, 0.52, 0.78]);
+        } else if (id === "tomato") {
+          s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (h / 2) + '" fill="#e4572e" stroke="#c2431f" stroke-width="2"/>' +
+            circles("#f0805f", "#c2431f", h * 0.36, [0.24, 0.5, 0.76]);
+        } else if (id === "cheese") {
+          s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" fill="#f2a541" stroke="#d98a26" stroke-width="2"/>';
+          [0.2, 0.5, 0.8].forEach(function (f) {
+            var cx = x + w * f;
+            s += '<path d="M' + (cx - 11) + " " + y + " L" + (cx + 11) + " " + y + " L" + cx + " " + (y + h * 1.25) + ' Z" fill="#f2a541" stroke="#d98a26" stroke-width="2" stroke-linejoin="round"/>';
+          });
+        } else if (id === "cucumber") {
+          s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (h / 2) + '" fill="#b5d99c" stroke="#8fbd72" stroke-width="2"/>' +
+            circles("#eaf6da", "#6da34c", h * 0.36, [0.2, 0.4, 0.6, 0.8]);
+        } else if (id === "avocado") {
+          s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (h / 2) + '" fill="#6a9a5b" stroke="#4f7a42" stroke-width="2"/>';
+          [0.26, 0.52, 0.78].forEach(function (f) {
+            s += '<ellipse cx="' + (x + w * f) + '" cy="' + cy + '" rx="' + (h * 0.62) + '" ry="' + (h * 0.34) + '" fill="#cfe3a8"/>';
+          });
+        } else if (id === "tuna") {
+          s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (h / 2) + '" fill="#a8c8d8" stroke="#7fa8bc" stroke-width="2"/>';
+          [0.14, 0.32, 0.5, 0.68, 0.86].forEach(function (f, k) {
+            var fx = x + w * f, fy = cy + (k % 2 ? -h * 0.16 : h * 0.16);
+            s += '<path d="M' + (fx - 7) + " " + fy + " q7 " + (-h * 0.3) + " 14 0" + '" stroke="#e8f2f7" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+          });
+        } else { /* ham */
+          s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (h / 2) + '" fill="#efa8b8" stroke="#dd7f95" stroke-width="2"/>';
+          [0.3, 0.62].forEach(function (f) {
+            s += '<ellipse cx="' + (x + w * f) + '" cy="' + cy + '" rx="' + (w * 0.09) + '" ry="' + (h * 0.24) + '" fill="#fbdbe3"/>';
+          });
+        }
+        return s;
+      }
+      function topBreadPath(x, w, topY) {
+        return "M" + x + " " + topY + " Q" + x + " " + (topY - 27) + " " + (x + 40) + " " + (topY - 29) +
+          " L" + (x + w - 40) + " " + (topY - 29) + " Q" + (x + w) + " " + (topY - 27) + " " + (x + w) + " " + topY + " Z";
+      }
+      function sesame(x, w, topY) {
+        return '<ellipse cx="' + (x + w * 0.3) + '" cy="' + (topY - 17) + '" rx="6.5" ry="3.2" fill="#f7dcab" transform="rotate(-14 ' + (x + w * 0.3) + " " + (topY - 17) + ')"/>' +
+          '<ellipse cx="' + (x + w * 0.53) + '" cy="' + (topY - 21) + '" rx="6.5" ry="3.2" fill="#f7dcab" transform="rotate(8 ' + (x + w * 0.53) + " " + (topY - 21) + ')"/>' +
+          '<ellipse cx="' + (x + w * 0.74) + '" cy="' + (topY - 16) + '" rx="6.5" ry="3.2" fill="#f7dcab" transform="rotate(-6 ' + (x + w * 0.74) + " " + (topY - 16) + ')"/>';
+      }
+
+      /* 完成サンドイッチの絵（完成画面・コレクション・ホーム用）。layers は具材IDの配列（下から順） */
+      function sandwichSVG(layers, width) {
+        var lh = 15, topH = 34, botH = 20;
+        var h = topH + layers.length * lh + botH + 6;
+        var s = '<svg width="' + width + '" height="' + Math.round(width * h / 220) + '" viewBox="0 0 220 ' + h + '" role="img" aria-label="サンドイッチ">';
+        s += '<path d="' + topBreadPath(18, 184, topH + 4) + '" fill="#e8b96f" stroke="#c98f3d" stroke-width="3"/>' + sesame(18, 184, topH + 4);
+        var y = topH + 4;
+        for (var i = layers.length - 1; i >= 0; i--) {
+          var wob = (i % 2 === 0) ? 0 : 5;
+          s += ingredientBand(layers[i], 16 + wob, y + 1, 188 - wob * 2, lh - 3);
+          y += lh;
+        }
+        s += '<path d="M18 ' + y + ' L202 ' + y + ' Q202 ' + (y + botH) + ' 184 ' + (y + botH) + ' L36 ' + (y + botH) + ' Q18 ' + (y + botH) + ' 18 ' + y + ' Z" fill="#e8b96f" stroke="#c98f3d" stroke-width="3"/>';
+        s += "</svg>";
+        return s;
+      }
+
+      /* 作業台の上の作りかけサンド。残りの具材と上のパンは点線の「予定」で見せる。
+         opts: {complete, dropLast, pressTop, ghostIds} */
+      function stackSVG(layers, total, opts) {
+        opts = opts || {};
+        var lh = Math.min(14, 84 / total);
+        var baseY = 118, x = 35, w = 150;
+        var s = '<svg width="178" height="122" viewBox="0 0 220 150" role="img" aria-label="作りかけのサンドイッチ、具材' + layers.length + "枚のせた" + '">';
+        /* まな板 */
+        s += '<ellipse cx="110" cy="134" rx="86" ry="6" fill="rgba(120,75,30,.18)"/>';
+        s += '<rect x="14" y="131" width="192" height="13" rx="6.5" fill="#c98f4e" stroke="#a8743a" stroke-width="2.5"/>';
+        s += '<path d="M28 137.5 h120 M160 137.5 h32" stroke="#b37f3f" stroke-width="2" stroke-linecap="round"/>';
+        s += '<circle cx="196" cy="137.5" r="3.4" fill="#fff6dd" stroke="#a8743a" stroke-width="2"/>';
+        /* 下のパン */
+        s += '<path d="M' + x + " " + baseY + " L" + (x + w) + " " + baseY + " Q" + (x + w) + " " + (baseY + 14) + " " + (x + w - 16) + " " + (baseY + 14) +
+          " L" + (x + 16) + " " + (baseY + 14) + " Q" + x + " " + (baseY + 14) + " " + x + " " + baseY + ' Z" fill="#f3cd8a" stroke="#c98f3d" stroke-width="2.5"/>';
+        /* まだのせていない具材（点線の予定） */
+        var ghosts = opts.ghostIds || [];
+        ghosts.forEach(function (id, k) {
+          var i = layers.length + k;
+          var gy = baseY - (i + 1) * lh;
+          var ing = ingredientById(id);
+          s += '<rect x="' + (x + 3) + '" y="' + (gy + 1.5) + '" width="' + (w - 6) + '" height="' + (lh - 3) + '" rx="' + ((lh - 3) / 2) +
+            '" fill="' + ing.color + '" fill-opacity=".16" stroke="' + ing.dark + '" stroke-opacity=".55" stroke-width="1.8" stroke-dasharray="5 4"/>';
+        });
+        var layersTopY = baseY - total * lh;
+        if (!opts.complete) {
+          s += '<path d="' + topBreadPath(x, w, layersTopY) + '" fill="#f7dcab" fill-opacity=".4" stroke="#c98f3d" stroke-opacity=".6" stroke-width="2.2" stroke-dasharray="6 5"/>';
+        }
+        /* のせた具材（下から） */
+        layers.forEach(function (id, i) {
+          var ly = baseY - (i + 1) * lh;
+          var wob = (i % 2 === 0) ? 0 : 4;
+          var band = ingredientBand(id, x + wob, ly + 1, w - wob * 2, lh - 2.5);
+          if (opts.dropLast && i === layers.length - 1) band = '<g class="layer-drop">' + band + "</g>";
+          s += band;
+        });
+        if (opts.complete) {
+          var top = '<path d="' + topBreadPath(x, w, layersTopY + 1) + '" fill="#e8b96f" stroke="#c98f3d" stroke-width="3"/>' + sesame(x, w, layersTopY + 1);
+          s += opts.pressTop ? '<g class="top-press">' + top + "</g>" : top;
+        }
+        s += "</svg>";
+        return s;
+      }
+
+      function sandwichName(layers, allFirstTry) {
+        var names = [];
+        layers.forEach(function (id) {
+          var n = ingredientById(id).name;
+          if (names.indexOf(n) < 0) names.push(n);
+        });
+        var main = names.slice(0, 3).join("と");
+        return (allFirstTry ? "とくべつな" : "") + main + "のサンドイッチ";
+      }
+
+      /* ================= 今日の出題 =================
+         復習・焼き直しで新しい文法が埋もれないよう、配分を固定する。
+         ・新しいステージの初日: 新しい文5文＋復習・焼き直し最大2文
+         ・同じステージの2日目以降: 新しい文4文＋復習・焼き直し最大4文
+         ・全ステージクリア後: まぜこぜ3〜5文＋復習・焼き直し最大5文
+         合計は最大8文。入りきらない復習は消えず、翌日へ繰り越す
+         （焼き直しを優先し、古い復習から出す）。 */
+      /* 習った文法のステージ番号。終わった単元＋紹介を見た今の単元。
+         まぜこぜ注文は、まだ習っていない文法を混ぜない */
+      function learnedStageIdxs() {
+        if (state.clearedAll) return STAGES.map(function (_, i) { return i; });
+        var idxs = [];
+        for (var i = 0; i < state.stage; i++) idxs.push(i);
+        if (!state.introPending) idxs.push(state.stage);
+        return idxs;
+      }
+      /* まぜこぜ注文の出題：単元を順番に回して1文ずつ取るので、
+         5文が同じ文法に偏らない。文の重複も避ける。
+         翌日の焼き直し待ちの文は、他に候補があれば後回しにする */
+      function pickMixedIds(count, stageIdxs, excludeIds, preferFresh) {
+        excludeIds = excludeIds || [];
+        function scoreOf(id) {
+          var s = 0;
+          if (state.items[id] && state.items[id].retry) s += 2;
+          if (preferFresh && state.stageUsed.indexOf(id) >= 0) s += 1;
+          return s;
+        }
+        var pools = {};
+        stageIdxs.forEach(function (si) {
+          var ids = STAGES[si].sentences.map(function (_, i) { return si + "-" + i; })
+            .filter(function (id) { return excludeIds.indexOf(id) < 0; });
+          pools[si] = shuffle(ids).sort(function (a, b) { return scoreOf(a) - scoreOf(b); });
+        });
+        /* 焼き直し待ちの文は、他の文で5文そろうなら出さない（翌日の焼き直しを先取りしない） */
+        var nonRetryTotal = 0;
+        stageIdxs.forEach(function (si) {
+          nonRetryTotal += pools[si].filter(function (id) { return scoreOf(id) < 2; }).length;
+        });
+        if (nonRetryTotal >= count) {
+          stageIdxs.forEach(function (si) {
+            pools[si] = pools[si].filter(function (id) { return scoreOf(id) < 2; });
+          });
+        }
+        var picked = [];
+        var pickedEn = [];
+        while (picked.length < count) {
+          var progressed = false;
+          var order = shuffle(stageIdxs);
+          for (var k = 0; k < order.length && picked.length < count; k++) {
+            var si = order[k];
+            var pool = pools[si];
+            /* 同じ単元から2文目を取る時は、形のパターンが重ならない文を優先 */
+            var usedPatterns = picked.filter(function (id) { return sentenceById(id).stage === si; })
+              .map(function (id) { return sentencePattern(sentenceById(id)); });
+            var pickAt = -1;
+            for (var j = 0; j < pool.length; j++) {
+              var cand = pool[j];
+              if (picked.indexOf(cand) >= 0) continue;
+              if (pickedEn.indexOf(enText(sentenceById(cand).words)) >= 0) continue;
+              if (pickAt < 0) { pickAt = j; continue; }
+              /* 形のバリエーションは、焼き直し待ちの後回しより優先しない */
+              if (scoreOf(cand) > scoreOf(pool[pickAt])) break;
+              if (usedPatterns.indexOf(sentencePattern(sentenceById(cand))) < 0) { pickAt = j; break; }
+            }
+            if (pickAt >= 0) {
+              var chosen = pool.splice(pickAt, 1)[0];
+              picked.push(chosen);
+              pickedEn.push(enText(sentenceById(chosen).words));
+              progressed = true;
+            }
+          }
+          if (!progressed) break;
+        }
+        return picked;
+      }
+      function pickNewSentences(count, excludeIds) {
+        if (state.clearedAll) {
+          /* 全クリア後の今日の注文もまぜこぜ。単元が偏らないように取る */
+          var mixedPicked = pickMixedIds(count, learnedStageIdxs(), excludeIds, true);
+          if (mixedPicked.some(function (id) { return state.stageUsed.indexOf(id) >= 0; })) {
+            state.stageUsed = [];
+          }
+          mixedPicked.forEach(function (id) {
+            if (state.stageUsed.indexOf(id) < 0) state.stageUsed.push(id);
+          });
+          return mixedPicked;
+        }
+        var pool = [];
+        var stageIdxs = state.clearedAll ? STAGES.map(function (_, i) { return i; }) : [state.stage];
+        stageIdxs.forEach(function (si) {
+          STAGES[si].sentences.forEach(function (_, i) {
+            var id = si + "-" + i;
+            if (excludeIds.indexOf(id) >= 0) return;
+            pool.push(id);
+          });
+        });
+        /* まだ出していない文を優先。全部出したら使用済みをリセットして回す。
+           形のパターンがあるステージは偏らないように選ぶ
+           （否定文ばかりで疑問文が出ない、regular な s ばかりで
+           studies / has が出ない、を防ぐ） */
+        var fresh = pool.filter(function (id) { return state.stageUsed.indexOf(id) < 0; });
+        var ordered = shuffle(fresh).concat(shuffle(pool.filter(function (id) {
+          return fresh.indexOf(id) < 0;
+        })));
+        var picked = (!state.clearedAll && PATTERN_ORDER[state.stage])
+          ? pickByPattern(ordered, count, state.stage)
+          : ordered.slice(0, count);
+        if (picked.some(function (id) { return fresh.indexOf(id) < 0; })) {
+          state.stageUsed = [];
+        }
+        picked.forEach(function (id) {
+          if (state.stageUsed.indexOf(id) < 0) state.stageUsed.push(id);
+        });
+        return picked;
+      }
+      /* 今日の配分。ホームの表示と実際の出題で同じ計算を使う */
+      function dailyPlan(due) {
+        due = due || dueItems();
+        var reviewCap, newTake;
+        if (state.clearedAll) {
+          reviewCap = 5;
+        } else if (state.introPending) {
+          /* 新しい文法の初日は、復習より新しい文を中心にする */
+          reviewCap = 2;
+          newTake = 5;
+        } else {
+          reviewCap = 4;
+          newTake = 4;
+        }
+        var reviewTake = Math.min(due.length, reviewCap);
+        if (state.clearedAll) newTake = Math.max(3, Math.min(5, 8 - reviewTake));
+        var taken = due.slice(0, reviewTake);
+        var retryTake = taken.filter(function (d) { return d.retry; }).length;
+        return {
+          newTake: newTake,
+          reviewTake: reviewTake,
+          retryTake: retryTake,
+          reviewOnlyTake: reviewTake - retryTake,
+          deferred: due.length - reviewTake,
+          total: newTake + reviewTake
+        };
+      }
+      function buildSession() {
+        var due = dueItems();
+        var plan = dailyPlan(due);
+        var reviewTake = plan.reviewTake;
+        var queue = [];
+        var i;
+        for (i = 0; i < reviewTake; i++) {
+          queue.push({ id: due[i].id, kind: due[i].retry ? "retry" : "review" });
+        }
+        var exclude = queue.map(function (q) { return q.id; });
+        var news = pickNewSentences(plan.newTake, exclude);
+        news.forEach(function (id) { queue.push({ id: id, kind: "new" }); });
+        /* 焼き直し・復習を先に、新しい文を後に（温まってから新しい文法へ） */
+        return {
+          date: todayStr(),
+          mode: "daily",
+          queue: queue,
+          pos: 0,
+          attempts: 0,
+          newCount: news.length,
+          newFirstTry: 0,
+          firstTryTotal: 0,
+          layers: [],
+          stageAtStart: state.stage,
+          clearedAtStart: state.clearedAll,
+          /* 新しい単元の最初の日か。初日の新しい文だけ、まちがいタイルを
+             分かりやすい対比にして、復習・2日目以降は紛らわしくする */
+          firstDayStage: state.introPending && !state.clearedAll
+        };
+      }
+      /* 自由練習：どの単元でも5文。今日の注文（state.session）には触らない。
+         stageIdx が null なら「まぜこぜ注文」：習った文法を混ぜて5文。
+         どの文法かは出題画面に出さないので、文を見て自分で見分ける練習になる */
+      function buildFreeSession(stageIdx) {
+        var picked;
+        if (stageIdx === null || stageIdx === undefined) {
+          picked = pickMixedIds(5, learnedStageIdxs(), [], false);
+        } else {
+          var stagePool = STAGES[stageIdx].sentences.map(function (_, i) { return stageIdx + "-" + i; });
+          picked = shuffle(pickByPattern(shuffle(stagePool), 5, stageIdx));
+        }
+        return {
+          date: todayStr(), mode: "free",
+          freeStage: (stageIdx === undefined ? null : stageIdx),
+          queue: picked.map(function (id) { return { id: id, kind: "free" }; }),
+          pos: 0, attempts: 0, newCount: 0, newFirstTry: 0, firstTryTotal: 0,
+          layers: [], stageAtStart: state.stage, clearedAtStart: state.clearedAll
+        };
+      }
+      /* ================= 復習スケジュール =================
+         一発正解: 1日後 → 7日後 → 30日後 → 卒業
+         間違えた文: 翌日に「焼き直し」で再出題。
+         三単現と疑問文・否定文は、同じ文の丸暗記にならないよう、
+         同じパターンの別の文（できれば別の動詞）で焼き直す */
+      var INTERVALS = [1, 7, 30];
+      function pickRetryAlternate(id, queueIds) {
+        var sent = sentenceById(id);
+        if (sent.stage !== 3 && sent.stage !== 4) return null;
+        var pattern = sentencePattern(sent);
+        var verb = sent.words[sent.verb].toLowerCase();
+        var pool = STAGES[sent.stage].sentences.map(function (_, i) { return sent.stage + "-" + i; })
+          .filter(function (candId) {
+            if (candId === id) return false;
+            if (queueIds && queueIds.indexOf(candId) >= 0) return false;
+            if (state.items[candId]) return false; /* 復習予定のある文は横取りしない */
+            return sentencePattern(sentenceById(candId)) === pattern;
+          });
+        var otherVerb = pool.filter(function (candId) {
+          var c = sentenceById(candId);
+          return c.words[c.verb].toLowerCase() !== verb;
+        });
+        var choices = otherVerb.length ? otherVerb : pool;
+        if (!choices.length) return null;
+        return shuffle(choices)[0];
+      }
+      function scheduleResult(id, kind, firstTry, queueIds) {
+        var today = todayStr();
+        if (!firstTry) {
+          var alt = pickRetryAlternate(id, queueIds);
+          var retryId = alt || id;
+          if (alt) delete state.items[id];
+          state.items[retryId] = { due: addDaysStr(today, 1), step: 0, retry: true };
+          return { retryId: retryId, changed: !!alt };
+        }
+        if (kind === "new") {
+          state.items[id] = { due: addDaysStr(today, INTERVALS[0]), step: 1, retry: false };
+        } else {
+          var it = state.items[id];
+          var step = it ? it.step : 1;
+          if (step >= INTERVALS.length) {
+            delete state.items[id]; /* 卒業 */
+          } else {
+            state.items[id] = { due: addDaysStr(today, INTERVALS[step]), step: step + 1, retry: false };
+          }
+        }
+      }
+
+      /* ================= 画面 ================= */
+      var app = document.getElementById("app");
+      var headerBtn = document.getElementById("headerBtn");
+      var view = "home";
+      var quiz = null; /* {tiles, placed:[tileIndex], trayOrder:[tileIndex], phase:"answering"|"feedback", result} */
+      /* 自由練習は今日の注文（state.session）と分けて持つ。
+         自由練習をしても、途中の今日の注文はそのまま残る */
+      var freeSession = null;
+      var introContext = null; /* {stage, mode:"daily"|"free"} */
+      function activeSession() { return freeSession || state.session; }
+
+      var toastTimer = null;
+      function toast(msg) {
+        var el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2400);
+      }
+      function showModal(html) {
+        document.getElementById("modalRoot").innerHTML =
+          '<div class="overlay"><div class="modal" role="dialog" aria-modal="true">' + html + "</div></div>";
+      }
+      function closeModal() { document.getElementById("modalRoot").innerHTML = ""; }
+
+      headerBtn.addEventListener("click", function () {
+        freeSession = null; /* 自由練習の途中でも、今日の注文は残る */
+        if (view === "collection") renderHome();
+        else renderCollection();
+      });
+      function setHeaderBtn() {
+        headerBtn.textContent = view === "collection" ? "ホーム" : "コレクション";
+      }
+
+      function sessionActiveToday() {
+        return state.session && state.session.date === todayStr() && state.session.mode === "daily";
+      }
+      function doneToday() { return state.doneDate === todayStr(); }
+      function customerRowHTML(cust, text) {
+        return '<div class="customer-row"><img src="' + cust.img + '" alt="' + cust.name + '">' +
+          "<div><b>今日のお客さんは" + cust.name + "</b><br>" + text + "</div></div>";
+      }
+
+      function mixedButtonHTML() {
+        var learned = learnedStageIdxs();
+        if (learned.length < 2) {
+          return '<button type="button" class="mixed-btn" disabled>' +
+            '<span class="mixed-title">まぜこぜ注文</span>' +
+            '<span class="mixed-sub">文法を2つ習ったら開くよ（今は' + learned.length + 'つ）。' +
+            (doneToday() ? "明日また来てね" : "まずは今日の注文から") + "</span></button>";
+        }
+        return '<button type="button" class="mixed-btn" data-action="free-mixed">' +
+          '<span class="mixed-title">まぜこぜ注文</span>' +
+          '<span class="mixed-sub">習った文法' + learned.length + 'つがまざって5文出るよ。どの文法かは秘密（記録には残らないよ）</span></button>';
+      }
+      function renderHome() {
+        view = "home"; setHeaderBtn();
+        document.body.classList.remove("quiz-mode");
+        /* 日が変わっていたら途中のセッションは破棄（回答済みの記録は保存済み） */
+        if (state.session && state.session.date !== todayStr()) { state.session = null; save(); }
+        var stage = STAGES[state.stage];
+        var plan = dailyPlan(dueItems());
+        var speech, mood = 1, mainCard = "";
+
+        if (doneToday()) {
+          mood = 2;
+          speech = "今日の分は終わり。ぼくは少し休むよ。<br>また明日、待ってるね。";
+          var last = state.collection[state.collection.length - 1];
+          var lastCust = last ? customerById(last.customer) : null;
+          mainCard =
+            '<div class="card"><h2>今日の工房はおわり</h2>' +
+            (last ? '<div class="finish-sandwich stamp-wrap">' + sandwichSVG(last.layers, 190) +
+              '<span class="stamp">できあがり</span></div>' +
+              '<div class="finish-name">' + esc(last.name) + "</div>" +
+              '<div class="finish-sub">' + (lastCust ? lastCust.name + "にわたしたよ。" : "") +
+              "コレクションに " + state.collection.length + " 個たまっているよ</div>" : "") +
+            mixedButtonHTML() +
+            "</div>";
+        } else if (sessionActiveToday()) {
+          var s = state.session;
+          speech = "あ、戻ってきたんだ。ぼくはここにいたよ。<br>あと " + (s.queue.length - s.pos) + " 文で完成。";
+          mainCard =
+            '<div class="card">' +
+            '<div class="stage-sub">ステージ' + (state.stage + 1) + " / " + STAGES.length + "</div>" +
+            '<div class="stage-name">' + esc(stage.name) + "</div>" +
+            '<div class="bar"><div style="width:' + Math.round(s.pos / s.queue.length * 100) + '%"></div></div>' +
+            '<div class="today-line">今日は <b>' + s.pos + " / " + s.queue.length + " 文</b> おわり</div>" +
+            customerRowHTML(customerForDate(s.date), "注文のつづき、待ってるって。ぼくも待ってたよ。") +
+            '<button class="big-btn" data-action="resume">つづきから作る</button>' +
+            "</div>";
+        } else {
+          if (state.stageNotice && state.stageNotice === stage.name) {
+            var missingLabels = missingPatterns(state.stage, state.stageProgress)
+              .map(function (pattern) { return PATTERN_LABELS[pattern] || pattern; });
+            speech = "「" + esc(stage.name) + "」は、" +
+              (missingLabels.length ? esc(missingLabels.join("・")) + "も作ってから進もうね。" : "もう少し作ってから進もうね。") +
+              "<br>今日は新しい文を中心にするよ。";
+          } else {
+            speech = state.days === 0
+              ? "いらっしゃい。ぼくはこげぱん。<br>ちょっとこげてるけど、サンドイッチ作りは任せて。"
+              : "来たんだ。今日も英文サンドイッチ、<br>作ろう。ぼくも手伝うよ。";
+          }
+          var dueLine = "";
+          if (plan.retryTake > 0) dueLine += "焼き直し " + plan.retryTake + " 文";
+          if (plan.reviewOnlyTake > 0) dueLine += (dueLine ? "・" : "") + "復習 " + plan.reviewOnlyTake + " 文";
+          mainCard =
+            '<div class="card">' +
+            '<div class="stage-sub">' + (state.clearedAll ? "全ステージクリア！" : "ステージ" + (state.stage + 1) + " / " + STAGES.length) + "</div>" +
+            '<div class="stage-name">' + esc(state.clearedAll ? "まぜこぜ注文" : stage.name) + "</div>" +
+            '<div class="today-line">今日の注文は <b>' +
+            (state.clearedAll ? "まぜこぜの文 " : "新しい文 ") + plan.newTake + " 文</b>" +
+            (dueLine ? "<br>＋ " + dueLine + "（合計" + plan.total + "文）" : "") +
+            (plan.deferred > 0 ? "<br>残りの復習・焼き直し " + plan.deferred + " 文は明日へ回すよ" : "") + "</div>" +
+            customerRowHTML(customerForDate(todayStr()), "注文票の文を作って、具材を積んであげてね。") +
+            '<button class="big-btn" data-action="start">サンドイッチを作る</button>' +
+            "</div>";
+        }
+
+        var map = STAGES.map(function (st, i) {
+          var cls = state.clearedAll || i < state.stage ? "done" : i === state.stage ? "now" : "";
+          var mark = cls === "done" ? "✓" : cls === "now" ? "▶" : "›";
+          return '<button type="button" class="stage-chip ' + cls + '" data-action="free-stage" data-stage="' + i + '">' +
+            '<span class="mark">' + mark + '</span>' +
+            '<span class="no">ステージ' + (i + 1) + "</span><br>" + esc(st.name) + "</button>";
+        }).join("");
+
+        app.innerHTML =
+          '<div class="hero"><div class="speech">' + speech + "</div>" +
+          '<div class="character">' + characterSVG(mood, 132) + "</div></div>" +
+          mainCard +
+          '<div class="card"><h2>文法ステージ</h2>' +
+          (doneToday() ? "" : mixedButtonHTML()) +
+          '<div class="map-note">どの単元もタップで自由に練習できるよ<br>（今日の注文はそのまま残るよ）</div>' +
+          '<div class="stage-map">' + map + "</div>" +
+          (state.days > 0 ? '<div class="today-line">工房を開いた日：<b>' + state.days + " 日</b>　コレクション：<b>" + state.collection.length + " 個</b></div>" : "") +
+          "</div>" +
+          '<p class="open-note">記録はこの端末に保存されるよ。いつもホーム画面の<br>アイコンから開いてね</p>' +
+          '<div class="foot">' +
+          '<button class="reset-btn" data-action="record">おうちの人へ（記録・引き継ぎ）</button>' +
+          '<br><button class="reset-btn" data-action="reset">記録をリセットする</button></div>';
+        window.scrollTo(0, 0);
+      }
+
+      /* 三単現と疑問文・否定文は、同じ動詞の3文を並べて対比する。
+         s が does に引っ越して、動詞が原形に戻ることが見て分かるように */
+      function contrastHTML(stageIdx) {
+        if (stageIdx === 3) {
+          return '<div class="contrast-box"><span class="box-tag hint-tag">くらべてみよう</span>' +
+            '<div class="contrast-line">She <span class="hl">plays</span> tennis.</div>' +
+            '<div class="contrast-line"><span class="hl">Does</span> she <span class="hl-base">play</span> tennis?</div>' +
+            '<div class="contrast-line">She <span class="hl">does</span> not <span class="hl-base">play</span> tennis.</div>' +
+            '<div class="contrast-cap">疑問文・否定文では、<b>s は does に引っ越す</b>から、<br>動詞は <b>play</b> に戻るよ</div>' +
+            '<div class="spell-grid">' +
+            '<div class="spell-item">play <span class="to">→</span> plays<small>そのまま s</small></div>' +
+            '<div class="spell-item">study <span class="to">→</span> studies<small>y を i に変えて es</small></div>' +
+            '<div class="spell-item">watch <span class="to">→</span> watches<small>ch・sh・x・o のあとは es</small></div>' +
+            '<div class="spell-item">have <span class="to">→</span> has<small>特別な変身</small></div>' +
+            "</div></div>";
+        }
+        if (stageIdx === 4) {
+          return '<div class="contrast-box"><span class="box-tag hint-tag">くらべてみよう</span>' +
+            '<div class="contrast-line">She <span class="hl">plays</span> tennis.</div>' +
+            '<div class="contrast-line"><span class="hl">Does</span> she <span class="hl-base">play</span> tennis?</div>' +
+            '<div class="contrast-line">She <span class="hl">does</span> not <span class="hl-base">play</span> tennis.</div>' +
+            '<div class="contrast-cap"><b>s は does に引っ越し済み</b>。動詞は原形 <b>play</b> のまま。<br>' +
+            "he / she のときは <b>does</b>、I / you / we / they のときは <b>do</b> だよ</div>" +
+            "</div>";
+        }
+        return "";
+      }
+      function renderIntro(stageIdx, mode) {
+        view = "intro"; setHeaderBtn();
+        document.body.classList.remove("quiz-mode");
+        if (stageIdx === undefined) stageIdx = state.stage;
+        if (!mode) mode = "daily";
+        introContext = { stage: stageIdx, mode: mode };
+        var stage = STAGES[stageIdx];
+        var ex = stage.example;
+        var words = ex[1].split(" ");
+        var enHtml = words.map(function (w, i) {
+          var t = esc(w);
+          if (i === ex[2]) t = '<span class="verb">' + t + "</span>";
+          return t;
+        }).join(" ").replace(/ ([.?])$/, "$1");
+        var contrast = contrastHTML(stageIdx);
+        var speech = mode === "free"
+          ? "自由練習だよ。今日の注文はそのまま残ってるから、<br>気になるところだけ作ってみよう。"
+          : contrast
+            ? customerForDate(todayStr()).name + "が待ってるよ。新しい文法だって。<br>3つの文をくらべてみよう。"
+            : customerForDate(todayStr()).name + "が待ってるよ。新しい文法だって。<br>例文を1つ見れば、きっと大丈夫だよ。";
+        app.innerHTML =
+          '<div class="hero"><div class="speech">' + speech + "</div>" +
+          '<div class="character">' + characterSVG(1, contrast ? 76 : 104) + "</div></div>" +
+          '<div class="card">' +
+          '<div class="stage-sub">' + (mode === "free" ? "自由練習・" : "") + "ステージ" + (stageIdx + 1) + " / " + STAGES.length + "</div>" +
+          '<div class="stage-name">' + esc(stage.name) + "</div>" +
+          '<div class="example-box"><span class="box-tag example-tag">お手本サンド</span><div class="ex-jp">' + esc(ex[0]) + '</div>' +
+          '<div class="ex-en">' + enHtml + "</div>" +
+          '<button class="speak-btn" data-action="speak-example">🔊 例文を聞く</button></div>' +
+          contrast +
+          '<div class="hint-big"><span class="box-tag hint-tag">作り方のコツ</span>' + esc(stage.hint) + "</div>" +
+          '<div class="intro-note">練習では、まちがいタイルがまじっているよ。<br>使わないタイルは残してね。復習では、もっとにた形のタイルが出るよ。</div>' +
+          '<button class="big-btn" data-action="intro-start">わかった、はじめる</button>' +
+          (mode === "free" ? '<button class="sub-btn" data-action="go-home">ホームへ戻る</button>' : "") +
+          "</div>";
+        window.scrollTo(0, 0);
+      }
+
+      /* まぜこぜ注文の紹介。文法の名前は出さないのがこの練習の要点 */
+      function renderMixedIntro() {
+        if (learnedStageIdxs().length < 2) { renderHome(); return; }
+        view = "intro"; setHeaderBtn();
+        document.body.classList.remove("quiz-mode");
+        introContext = { stage: null, mode: "mixed" };
+        app.innerHTML =
+          '<div class="hero"><div class="speech">まぜこぜ注文だよ。文法の名前は言わないから、<br>文を見て自分で見分けてみよう。ぼくは見てるだけ。</div>' +
+          '<div class="character">' + characterSVG(1, 96) + "</div></div>" +
+          '<div class="card">' +
+          '<div class="stage-sub">自由練習</div>' +
+          '<div class="stage-name">まぜこぜ注文</div>' +
+          '<div class="hint-big"><span class="box-tag hint-tag">作り方のコツ</span>' +
+          "主語はだれ？動詞はどんな形？<br>文の最後が . か ? かも手がかりだよ</div>" +
+          '<div class="intro-note">習った文法がまざって5文出るよ。にた形のタイルもまじっているから、意味と形をよく見て、使わないタイルは残してね。<br>今日の注文と記録はそのまま残るよ。</div>' +
+          '<button class="big-btn" data-action="mixed-start">わかった、はじめる</button>' +
+          '<button class="sub-btn" data-action="go-home">ホームへ戻る</button>' +
+          "</div>";
+        window.scrollTo(0, 0);
+      }
+
+      /* ================= クイズ ================= */
+      var PRAISE = ["お、合ってる", "いい並びだね", "文はこげてないね", "一発か、やるね", "きれいに並んだね"];
+      function currentItem() {
+        var s = activeSession();
+        return s.queue[s.pos];
+      }
+      function startQuestion() {
+        var item = currentItem();
+        var sent = sentenceById(item.id);
+        /* 正しいタイル＋まちがいタイル。まちがいタイルは使わずに残す。
+           難しさは段階制（初日は分かりやすい対比、復習・まぜこぜは
+           実際にやりそうな間違いのタイル） */
+        var tiles = sent.words.map(function (w, i) { return { word: w, src: i }; });
+        var level = difficultyFor(item, activeSession(), sent);
+        var wrongWords = distractorWords(sent, level);
+        wrongWords.forEach(function (w) { tiles.push({ word: w, src: -1 }); });
+        var order = shuffle(tiles.map(function (_, i) { return i; }));
+        /* 最初から正解の並びにならないようにする */
+        var guard = 0;
+        while (order.slice(0, sent.words.length).every(function (v, i) { return tiles[v].src === i; }) && guard++ < 10) {
+          order = shuffle(order);
+        }
+        quiz = {
+          tiles: tiles, wrongCount: wrongWords.length, level: level,
+          placed: [], trayOrder: order, phase: "answering",
+          glowVerb: false, hintShown: false, result: null, fx: {}
+        };
+        renderQuiz();
+        window.scrollTo(0, 0); /* 新しい注文は作業台と注文票が見える位置から */
+      }
+      function kindLabel(kind, isMixed) {
+        if (isMixed) return '<span class="kind-pill mixed">まぜこぜ注文</span>';
+        if (kind === "retry") return '<span class="kind-pill retry">焼き直し</span>';
+        if (kind === "review") return '<span class="kind-pill review">復習</span>';
+        if (kind === "free") return '<span class="kind-pill">自由練習</span>';
+        return '<span class="kind-pill">新しい文</span>';
+      }
+      /* 間違えたときに光らせる、正しい形のタイル（動詞と does / do / did） */
+      function isKeyTile(tile, sent) {
+        if (tile.src < 0) return false;
+        if (tile.src === sent.verb) return true;
+        var w = sent.words[tile.src].toLowerCase();
+        return w === "does" || w === "do" || w === "did";
+      }
+      function renderQuiz() {
+        view = "quiz"; setHeaderBtn();
+        document.body.classList.add("quiz-mode");
+        var s = activeSession();
+        if (!s) { renderHome(); return; }
+        var item = currentItem();
+        var sent = sentenceById(item.id);
+        var stage = STAGES[sent.stage];
+        /* まぜこぜ注文（自由練習のミックスと、全クリア後の今日の注文）は
+           単元名も単元専用のヒントも出さない。答えた後の解説では形を教える */
+        var isMixed = (s.mode === "free" && (s.freeStage === null || s.freeStage === undefined)) ||
+          (s.mode === "daily" && s.clearedAtStart && item.kind === "new");
+        var cust = customerForDate(s.date);
+        var total = s.queue.length;
+        var isFeedback = quiz.phase === "feedback";
+        var isLast = s.pos === total - 1;
+        var complete = isFeedback && isLast;
+        var remaining = total - s.layers.length;
+        var fx = quiz.fx || {};
+        quiz.fx = {}; /* 演出は1回だけ再生する */
+
+        var plateTiles = quiz.placed.map(function (tileIdx, pos) {
+          var tile = quiz.tiles[tileIdx];
+          var glow = quiz.glowVerb && isKeyTile(tile, sent) ? " glow" : "";
+          return '<button type="button" class="tile placed' + glow + '" data-action="unplace" data-pos="' + pos + '">' + esc(tileText(tile.word, pos === 0)) + "</button>";
+        }).join("");
+        var trayTiles = quiz.trayOrder
+          .filter(function (tileIdx) { return quiz.placed.indexOf(tileIdx) < 0; })
+          .map(function (tileIdx) {
+            var tile = quiz.tiles[tileIdx];
+            var glow = quiz.glowVerb && isKeyTile(tile, sent) ? " glow" : "";
+            return '<button type="button" class="tile' + glow + '" data-action="place" data-tile="' + tileIdx + '">' + esc(tileText(tile.word, false)) + "</button>";
+          }).join("");
+
+        var feedback = "";
+        var actions = "";
+        if (isFeedback) {
+          var r = quiz.result;
+          var note = formNote(sent);
+          var noteHtml = note ? '<span class="sub">' + esc(note) + "</span>" : "";
+          var retryHtml = r.retryNote ? '<span class="sub">' + esc(r.retryNote) + "</span>" : "";
+          if (r.type === "correct") {
+            feedback = '<div class="feedback good">' + r.praise +
+              '<span class="en-answer">' + esc(enText(sent.words)) + "</span>" +
+              noteHtml + retryHtml +
+              '<button class="speak-btn" data-action="speak-answer">🔊 発音を聞く</button></div>';
+          } else {
+            feedback = '<div class="feedback retry">正しい並びはこれ。' +
+              (r.retryNote ? "" : "ぼくは焼き直せないけど、文なら大丈夫。") +
+              '<span class="en-answer">' + esc(enText(sent.words)) + "</span>" +
+              noteHtml + retryHtml +
+              '<button class="speak-btn" data-action="speak-answer">🔊 発音を聞く</button></div>';
+          }
+          actions = '<div class="quiz-actions"><button class="big-btn" data-action="next">' +
+            (complete ? "できあがり！わたしに行く" : "つぎの注文へ") + "</button></div>";
+        } else {
+          var allPlaced = quiz.placed.length === sent.words.length;
+          actions =
+            '<div class="quiz-actions">' +
+            '<button class="sub-btn" data-action="undo"' + (quiz.placed.length ? "" : " disabled") + ">ひとつ戻す</button>" +
+            '<button class="big-btn" data-action="check"' + (allPlaced ? "" : " disabled") + ">できた！</button>" +
+            "</div>" +
+            '<div class="mini-row">' +
+            '<button class="mini-btn" data-action="hint">ヒントを見る</button>' +
+            '<button class="mini-btn" data-action="quit">ホームへ戻る</button>' +
+            "</div>";
+          if (quiz.result && quiz.result.type === "retry") {
+            var retryNote = formNote(sent);
+            feedback = '<div class="feedback retry">ちがうみたい。だいじょうぶ、もういちど並べかえてみよう。' +
+              '<span class="sub">' + (retryNote ? esc(retryNote) + "<br>" : "") +
+              "光っているタイルが正しい形だよ。置いたタイルはタップで戻せるよ。</span></div>";
+          }
+        }
+
+        /* お客さんのひとこと */
+        var bubble;
+        if (complete) bubble = cust.complete;
+        else if (isFeedback && quiz.result.type === "correct") bubble = cust.correct[s.pos % cust.correct.length];
+        else if (isFeedback) bubble = cust.shown;
+        else if (quiz.result && quiz.result.type === "retry") bubble = cust.wrong;
+        else if (remaining === 1) bubble = cust.lastOne;
+        else bubble = cust.waiting[s.pos % cust.waiting.length];
+
+        /* まな板のキャプション：あと何枚か、つぎの具材は何か */
+        var cap;
+        if (complete) {
+          cap = "<b>完成</b>。ぎゅっとしたよ";
+        } else if (isFeedback) {
+          var addedName = ingredientById(s.layers[s.layers.length - 1]).name;
+          cap = addedName + "をのせたよ・あと<b>" + remaining + "枚</b>";
+        } else if (remaining === 1) {
+          cap = "最後の1枚は<b>" + ingredientById(layerForPosition(s.pos, s.date)).name + "</b>";
+        } else {
+          cap = "あと<b>" + remaining + "枚</b>・つぎは" + ingredientById(layerForPosition(s.pos, s.date)).name;
+        }
+        var ghostIds = [];
+        for (var gi = s.layers.length; gi < total; gi++) ghostIds.push(layerForPosition(gi, s.date));
+
+        app.innerHTML =
+          '<div class="workbench"><div class="wb-main">' +
+          '<div class="board-wrap' + (fx.wobble ? " wobble" : "") + '">' +
+          stackSVG(s.layers, total, { complete: complete, dropLast: !!fx.drop, pressTop: !!fx.press, ghostIds: ghostIds }) +
+          '<div class="board-cap">' + cap + "</div></div>" +
+          '<div class="customer' + (fx.hop ? " hop" : "") + '">' +
+          '<div class="cat-bubble' + (fx.pop ? " pop" : "") + '">' + esc(bubble) + "</div>" +
+          '<img src="' + cust.img + '" alt="お客さんの' + cust.name + '">' +
+          '<span class="customer-name">' + cust.name + "</span></div>" +
+          "</div>" +
+          '<div class="quiz-bar"><div style="width:' + Math.round(s.layers.length / total * 100) + '%"></div></div>' +
+          "</div>" +
+          '<div class="ticket">' +
+          '<div class="ticket-head"><span class="ticket-title">注文票 <span class="no">' + (s.pos + 1) + " / " + total + '枚目</span></span>' +
+          kindLabel(item.kind, isMixed) + "</div>" +
+          '<div class="jp-text">' + esc(sent.jp) + "</div>" +
+          '<div class="hint-line' + (quiz.hintShown ? " show" : "") + '">' +
+          esc(isMixed ? "主語はだれ？動詞はどんな形？文の最後が . か ? かも見てみよう" : stage.hint) + "</div>" +
+          "</div>" +
+          '<div class="plate' + (quiz.placed.length ? "" : " empty") + '">' + plateTiles + "</div>" +
+          (isFeedback ? "" :
+            (quiz.wrongCount
+              ? '<div class="tray-note">' + (quiz.level === 2
+                  ? "にた形のタイルが" + quiz.wrongCount + "枚まじってるよ。意味と形をよく見て、使わないで残してね"
+                  : "まちがいタイルが" + quiz.wrongCount + "枚まじってるよ。使わないで残してね") + "</div>"
+              : "") +
+            '<div class="tray">' + trayTiles + "</div>") +
+          feedback + actions;
+      }
+
+      /* 今日の注文で新しい文を解いたら、ステージの累計に記録する。
+         途中でやめて翌日に持ち越しても、解いた形は残る。
+         同じ問題を再開して解き直しても二重に数えない */
+      function recordStageProgress(s, item, sent, firstTry) {
+        if (s.mode !== "daily" || item.kind !== "new" || s.clearedAtStart) return;
+        if (!Array.isArray(s.counted)) s.counted = [];
+        if (s.counted.indexOf(s.pos) >= 0) return;
+        s.counted.push(s.pos);
+        if (!state.stageProgress || state.stageProgress.stage !== sent.stage) {
+          state.stageProgress = emptyStageProgress(sent.stage);
+        }
+        state.stageProgress.total += 1;
+        if (firstTry) state.stageProgress.firstTry += 1;
+        var pattern = sentencePattern(sent);
+        state.stageProgress.patterns[pattern] =
+          (state.stageProgress.patterns[pattern] || 0) + 1;
+      }
+      function retryNoteFor(sched) {
+        if (!sched) return "";
+        return sched.changed
+          ? "明日は文を変えて、同じ形を焼き直そう。"
+          : "明日もう一度焼き直そう。ぼくは焼き直せないけど、文なら大丈夫。";
+      }
+      function checkAnswer() {
+        var s = activeSession();
+        var item = currentItem();
+        var sent = sentenceById(item.id);
+        var placedWords = quiz.placed.map(function (i) { return quiz.tiles[i].word; });
+        var correct = placedWords.join(" ") === sent.words.join(" ");
+        s.attempts += 1;
+        var queueIds = s.queue.map(function (q) { return q.id; });
+
+        if (correct) {
+          playCorrectSound();
+          var firstTry = s.attempts === 1;
+          if (firstTry) {
+            s.firstTryTotal += 1;
+            if (item.kind === "new") s.newFirstTry += 1;
+          }
+          var sched = s.mode === "daily" ? scheduleResult(item.id, item.kind, firstTry, queueIds) : null;
+          recordStageProgress(s, item, sent, firstTry);
+          s.layers.push(layerForPosition(s.pos, s.date));
+          quiz.phase = "feedback";
+          quiz.glowVerb = false;
+          quiz.fx = { drop: true, press: s.pos === s.queue.length - 1, hop: true, pop: true };
+          quiz.result = {
+            type: "correct",
+            praise: PRAISE[Math.floor(Math.random() * PRAISE.length)],
+            retryNote: firstTry ? "" : retryNoteFor(sched)
+          };
+          save();
+          renderQuiz();
+        } else if (s.attempts === 1) {
+          playWrongSound();
+          quiz.glowVerb = true;
+          quiz.fx = { wobble: true, pop: true };
+          quiz.result = { type: "retry" };
+          save();
+          renderQuiz();
+          /* 並べ直しやすいよう、フィードバックが見える位置へ */
+          var fb = app.querySelector(".feedback");
+          if (fb) fb.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        } else {
+          playWrongSound();
+          var sched2 = s.mode === "daily" ? scheduleResult(item.id, item.kind, false, queueIds) : null;
+          recordStageProgress(s, item, sent, false);
+          s.layers.push(layerForPosition(s.pos, s.date));
+          /* 正しい並びを見せる（まちがいタイルはトレイに残る） */
+          quiz.placed = sent.words.map(function (_, i) {
+            return quiz.tiles.findIndex(function (t) { return t.src === i; });
+          });
+          quiz.phase = "feedback";
+          quiz.glowVerb = false;
+          quiz.fx = { drop: true, press: s.pos === s.queue.length - 1, pop: true };
+          quiz.result = { type: "shown", retryNote: retryNoteFor(sched2) };
+          save();
+          renderQuiz();
+        }
+      }
+
+      function nextQuestion() {
+        var s = activeSession();
+        s.pos += 1;
+        s.attempts = 0;
+        save();
+        if (s.pos >= s.queue.length) finishSession();
+        else startQuestion();
+      }
+
+      /* 進級判定。今日の新しい文が少し解けただけでは進まない。
+         ・そのステージの新しい文を累計5文以上解いている
+         ・疑問文・否定文など、大事な形を一通り解いている
+         ・累計のミスは2文までで、今日の新しい文もミス1文まで */
+      function canAdvanceStage(s, progress) {
+        if (!progress || progress.stage !== s.stageAtStart) return false;
+        if (progress.total < 5) return false;
+        if (missingPatterns(s.stageAtStart, progress).length > 0) return false;
+        if (progress.firstTry < progress.total - 2) return false;
+        return s.newCount >= 4 && s.newFirstTry >= s.newCount - 1;
+      }
+
+      /* ================= 完成 ================= */
+      function finishSession() {
+        var s = activeSession();
+        var isDaily = s.mode === "daily";
+        var allFirstTry = s.firstTryTotal === s.queue.length;
+        var name = sandwichName(s.layers, allFirstTry);
+        var advanceHtml = "";
+        var speech;
+
+        if (isDaily) {
+          state.doneDate = todayStr();
+          state.days += 1;
+          state.collection.push({
+            date: s.date, name: name, layers: s.layers.slice(),
+            stageName: s.clearedAtStart ? "まぜこぜ注文" : STAGES[s.stageAtStart].name,
+            score: s.firstTryTotal, total: s.queue.length,
+            customer: customerForDate(s.date).id
+          });
+          /* ステージ判定は累計と形のカバーで見る（canAdvanceStage）。
+             復習が多い日でも新しい文は減らないので、判定なしの日はない */
+          if (!s.clearedAtStart) {
+            var progress = state.stageProgress;
+            if (canAdvanceStage(s, progress)) {
+              if (state.stage >= STAGES.length - 1) {
+                state.clearedAll = true;
+                state.stageProgress = emptyStageProgress(state.stage);
+                advanceHtml = '<div class="advance-box up">全ステージクリア。すごいね。<br>明日からは全ステージのまぜこぜ注文だよ。</div>';
+              } else {
+                state.stage += 1;
+                state.stageUsed = [];
+                state.introPending = true;
+                state.stageProgress = emptyStageProgress(state.stage);
+                advanceHtml = '<div class="advance-box up">新しい文 ' + s.newCount + " 文中 " + s.newFirstTry +
+                  " 文を一発正解。やるね。<br>明日は次の文法「" + esc(STAGES[state.stage].name) + "」に進むよ。</div>";
+              }
+            } else {
+              var missingLabels = missingPatterns(s.stageAtStart, progress)
+                .map(function (pattern) { return PATTERN_LABELS[pattern] || pattern; });
+              advanceHtml = '<div class="advance-box stay">新しい文 ' + s.newCount + " 文中 " + s.newFirstTry +
+                " 文を一発正解。その調子でいこう。<br>明日も「" + esc(STAGES[state.stage].name) + "」を、文を変えて練習しよう。" +
+                (missingLabels.length
+                  ? "<br>" + esc(missingLabels.join("・")) + "も作ってから、次の文法へ進もうね。"
+                  : "") +
+                "</div>";
+            }
+            state.stageNotice = "";
+          }
+          speech = allFirstTry
+            ? "全部一発正解。すごいね。<br>こげずに完成だね。"
+            : "できたね。このサンドイッチ、<br>きれいに焼けてるよ。";
+        } else if (s.freeStage === null || s.freeStage === undefined) {
+          speech = "まぜこぜ注文おわり。文法を見分けるの、<br>だんだん慣れてきたね。";
+        } else {
+          speech = "自由練習おわり。よくやったね。<br>今日の注文はそのまま残ってるよ。";
+        }
+        /* 自由練習を終えても、今日の注文（state.session）は消さない */
+        if (isDaily) state.session = null;
+        else freeSession = null;
+        save();
+        playStampSound();
+        var cust = customerForDate(s.date);
+
+        view = "finish"; setHeaderBtn();
+        document.body.classList.remove("quiz-mode");
+        app.innerHTML =
+          '<div class="hero"><div class="speech">' + speech + "</div>" +
+          '<div class="character">' + characterSVG(isDaily ? (allFirstTry ? 3 : 2) : 1, 96) + "</div></div>" +
+          '<div class="card">' +
+          '<div class="finish-scene">' + sandwichSVG(s.layers, 215) +
+          '<span class="stamp">できあがり</span></div>' +
+          '<div class="finish-name">' + esc(name) + "</div>" +
+          '<div class="thanks-row"><img src="' + cust.img + '" alt="' + cust.name + '">' +
+          "<div>" + cust.name + "「" + esc(cust.thanks) + "」</div></div>" +
+          '<div class="finish-sub">' + s.queue.length + " 文中 " + s.firstTryTotal + " 文を一発正解" +
+          (isDaily ? "<br>コレクションに追加したよ（" + state.collection.length + " 個目）" : "") + "</div>" +
+          advanceHtml +
+          (isDaily
+            ? '<button class="big-btn" data-action="go-collection">コレクションを見る</button>' +
+              '<button class="sub-btn" data-action="go-home">ホームへ戻る</button>'
+            : '<button class="big-btn" data-action="free-again" data-stage="' +
+              (s.freeStage === null || s.freeStage === undefined ? "" : s.freeStage) + '">' +
+              (s.freeStage === null || s.freeStage === undefined ? "もう5文まぜこぜする" : "もう5文やる") + "</button>" +
+              '<button class="sub-btn" data-action="go-home">ホームへ戻る</button>') +
+          "</div>";
+        window.scrollTo(0, 0);
+      }
+
+      /* ================= コレクション ================= */
+      function renderCollection() {
+        view = "collection"; setHeaderBtn();
+        document.body.classList.remove("quiz-mode");
+        var items = state.collection.slice().reverse();
+        var body;
+        if (!items.length) {
+          body = '<div class="card"><div class="empty-note">まだ何もないよ。<br>今日の注文を作ると、ここに残るよ。</div></div>';
+        } else {
+          body = '<div class="collection-grid">' + items.map(function (c) {
+            var cCust = customerById(c.customer);
+            return '<div class="collection-item"><span class="stamp mini">できあがり</span>' + sandwichSVG(c.layers, 130) +
+              '<div class="c-name">' + esc(c.name) + "</div>" +
+              '<div class="c-meta">' + fmtDate(c.date) + "・" + esc(c.stageName) +
+              (cCust ? "<br>" + cCust.name + "へ" : "") +
+              "<br>一発正解 " + c.score + " / " + c.total + " 文</div></div>";
+          }).join("") + "</div>";
+        }
+        app.innerHTML =
+          '<div class="hero"><div class="speech">作ったサンドイッチ、' + items.length + ' 個。<br>立派にたまってきたね。</div>' +
+          '<div class="character">' + characterSVG(1, 96) + "</div></div>" + body +
+          '<button class="sub-btn" data-action="go-home">ホームへ戻る</button>';
+        window.scrollTo(0, 0);
+      }
+
+      /* ================= おうちの人へ（記録・引き継ぎ） ================= */
+      function renderRecord(statusText) {
+        view = "record"; setHeaderBtn();
+        document.body.classList.remove("quiz-mode");
+        app.innerHTML =
+          '<div class="card"><h2>おうちの人へ</h2>' +
+          '<p class="record-note">工房を開いた日：<b>' + state.days + " 日</b>　コレクション：<b>" +
+          state.collection.length + " 個</b><br>いまのステージ：<b>" +
+          (state.clearedAll ? "全ステージクリア" : "ステージ" + (state.stage + 1) + "「" + esc(STAGES[state.stage].name) + "」") +
+          "</b>" + (state.lastSaved ? "<br>最終保存：" + esc(state.lastSaved) : "") + "</p>" +
+          '<h2 style="margin-top:20px">記録のバックアップ・引き継ぎ</h2>' +
+          '<p class="record-note">記録はこの端末の中だけに保存されます（GitHubへは送られません）。いつもホーム画面のアイコンから開いてください。LINEの中で開いたり、Safariで開き直したりすると、保存場所が別になって記録が見えなくなることがあります。</p>' +
+          '<p class="record-note">下の「引き継ぎコード」をコピーしてメモやLINEに残しておくと、記録が消えたり開き方を変えたりしたときに、貼り付けて戻せます。ときどき新しいコードに更新しておくと安心です。</p>' +
+          '<p class="record-label">いまの記録の引き継ぎコード</p>' +
+          '<textarea class="code-box" id="exportCode" readonly aria-label="いまの記録の引き継ぎコード"></textarea>' +
+          '<button class="big-btn" data-action="copy-code">コードをコピーする</button>' +
+          '<p class="record-label">コードから記録を戻す</p>' +
+          '<textarea class="code-box" id="importCode" placeholder="ここに引き継ぎコードを貼り付けてください" aria-label="引き継ぎコードを貼り付ける場所"></textarea>' +
+          '<button class="sub-btn" data-action="import-code">このコードの記録を取り込む</button>' +
+          '<p class="record-note">取り込むときは、いまあるコレクションや記録を消さずに合体させます。同じコードを2回取り込んでも増えません。</p>' +
+          '<p class="code-status" id="codeStatus" role="status">' + esc(statusText || "") + "</p>" +
+          "</div>" +
+          '<button class="sub-btn" data-action="go-home">ホームへ戻る</button>';
+        document.getElementById("exportCode").value = makeTransferCode();
+        window.scrollTo(0, 0);
+      }
+      function makeTransferCode() {
+        var payload = JSON.stringify({ app: "kogepanSandwich", v: 1, state: state });
+        return "SAND1." + btoa(unescape(encodeURIComponent(payload)))
+          .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+      function parseTransferCode(text) {
+        var t = String(text || "").replace(/\s+/g, "");
+        if (t.indexOf("SAND1.") !== 0) throw new Error("prefix");
+        var b64 = t.slice(6).replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        var payload = JSON.parse(decodeURIComponent(escape(atob(b64))));
+        if (!payload || payload.app !== "kogepanSandwich" || !payload.state) throw new Error("payload");
+        return sanitizeState(payload.state);
+      }
+      /* 取り込みは合体のみ。今ある記録は消さない */
+      function mergeState(incoming) {
+        var before = state.collection.length;
+        var seen = {};
+        state.collection.forEach(function (c) { seen[JSON.stringify(c)] = 1; });
+        incoming.collection.forEach(function (c) {
+          if (!c || typeof c !== "object") return;
+          var k = JSON.stringify(c);
+          if (!seen[k]) { seen[k] = 1; state.collection.push(c); }
+        });
+        state.collection.sort(function (a, b) {
+          return String(a.date) < String(b.date) ? -1 : String(a.date) > String(b.date) ? 1 : 0;
+        });
+        for (var id in incoming.items) {
+          var inc = incoming.items[id];
+          if (!inc || typeof inc !== "object" || typeof inc.due !== "string") continue;
+          var cur = state.items[id];
+          if (!cur) { state.items[id] = inc; continue; }
+          /* 進んでいる方（stepが大きい方）を残す。同点なら焼き直し待ち、
+             それも同じなら期限の早い方を優先する */
+          var incStep = inc.step || 0, curStep = cur.step || 0;
+          if (incStep > curStep ||
+              (incStep === curStep && !!inc.retry && !cur.retry) ||
+              (incStep === curStep && !!inc.retry === !!cur.retry && inc.due < cur.due)) {
+            state.items[id] = inc;
+          }
+        }
+        if (incoming.stage > state.stage) {
+          state.stage = incoming.stage;
+          state.introPending = incoming.introPending;
+          state.stageProgress = incoming.stageProgress;
+          state.stageNotice = incoming.stageNotice;
+        } else if (incoming.stage === state.stage) {
+          state.introPending = state.introPending && incoming.introPending;
+          if (incoming.stageProgress && incoming.stageProgress.stage === state.stage &&
+              (!state.stageProgress || incoming.stageProgress.total > state.stageProgress.total)) {
+            state.stageProgress = incoming.stageProgress;
+          }
+          if (!state.stageNotice) state.stageNotice = incoming.stageNotice;
+        }
+        state.clearedAll = state.clearedAll || incoming.clearedAll;
+        if (state.clearedAll) state.introPending = false;
+        incoming.stageUsed.forEach(function (id) {
+          if (state.stageUsed.indexOf(id) < 0) state.stageUsed.push(id);
+        });
+        state.days = Math.max(state.days, incoming.days);
+        if (incoming.doneDate > state.doneDate) state.doneDate = incoming.doneDate;
+        if (!state.session && incoming.session && incoming.session.date === todayStr()) {
+          state.session = incoming.session;
+        }
+        return { addedCollection: state.collection.length - before };
+      }
+
+      /* ================= 操作 ================= */
+      app.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-action]");
+        if (!btn || btn.disabled) return;
+        var action = btn.getAttribute("data-action");
+
+        if (action === "start") {
+          ensureAudio();
+          freeSession = null;
+          state.session = buildSession();
+          save();
+          if (state.introPending && !state.clearedAll) renderIntro(state.stage, "daily");
+          else startQuestion();
+        } else if (action === "resume") {
+          ensureAudio();
+          freeSession = null;
+          if (state.introPending && !state.clearedAll && state.session.pos === 0) renderIntro(state.stage, "daily");
+          else startQuestion();
+        } else if (action === "intro-start") {
+          ensureAudio();
+          if (introContext && introContext.mode === "free") {
+            freeSession = buildFreeSession(introContext.stage);
+          } else {
+            state.introPending = false;
+            save();
+          }
+          startQuestion();
+        } else if (action === "speak-example") {
+          var exStage = introContext ? introContext.stage : state.stage;
+          speak(enText(STAGES[exStage].example[1].split(" ")));
+        } else if (action === "free-mixed" || action === "free") {
+          ensureAudio();
+          renderMixedIntro();
+        } else if (action === "mixed-start") {
+          ensureAudio();
+          freeSession = buildFreeSession(null);
+          startQuestion();
+        } else if (action === "free-stage") {
+          ensureAudio();
+          renderIntro(Number(btn.getAttribute("data-stage")), "free");
+        } else if (action === "free-again") {
+          ensureAudio();
+          var againStage = btn.getAttribute("data-stage");
+          if (againStage === "" || againStage === null) {
+            freeSession = buildFreeSession(null);
+            startQuestion();
+          } else {
+            renderIntro(Number(againStage), "free");
+          }
+        } else if (action === "place") {
+          if (quiz.phase !== "answering") return;
+          var sentNow = sentenceById(currentItem().id);
+          if (quiz.placed.length >= sentNow.words.length) {
+            toast("もういっぱいだよ。戻したいタイルをタップしてね");
+            return;
+          }
+          quiz.placed.push(Number(btn.getAttribute("data-tile")));
+          renderQuiz();
+        } else if (action === "unplace") {
+          if (quiz.phase !== "answering") return;
+          quiz.placed.splice(Number(btn.getAttribute("data-pos")), 1);
+          renderQuiz();
+        } else if (action === "undo") {
+          if (quiz.phase !== "answering") return;
+          quiz.placed.pop();
+          renderQuiz();
+        } else if (action === "hint") {
+          quiz.hintShown = !quiz.hintShown;
+          renderQuiz();
+        } else if (action === "check") {
+          checkAnswer();
+        } else if (action === "next") {
+          nextQuestion();
+        } else if (action === "speak-answer") {
+          speak(enText(sentenceById(currentItem().id).words));
+        } else if (action === "quit") {
+          /* 自由練習はここで終わり。今日の注文は途中でも保存済みで、ホームから再開できる */
+          freeSession = null;
+          renderHome();
+        } else if (action === "go-home") {
+          freeSession = null;
+          renderHome();
+        } else if (action === "go-collection") {
+          freeSession = null;
+          renderCollection();
+        } else if (action === "record") {
+          freeSession = null;
+          renderRecord();
+        } else if (action === "copy-code") {
+          var box = document.getElementById("exportCode");
+          var status = document.getElementById("codeStatus");
+          box.value = makeTransferCode();
+          var done = function () {
+            status.textContent = "コピーしました。メモやLINEなど、消えない場所に残してください。";
+          };
+          var fallback = function () {
+            box.focus(); box.select();
+            try { document.execCommand("copy"); done(); }
+            catch (err) { status.textContent = "コードを選択しました。長押し（または右クリック）でコピーしてください。"; }
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(box.value).then(done, fallback);
+          } else fallback();
+        } else if (action === "import-code") {
+          var importStatus = document.getElementById("codeStatus");
+          var incoming;
+          try {
+            incoming = parseTransferCode(document.getElementById("importCode").value);
+          } catch (err) {
+            importStatus.textContent = "コードを読み取れませんでした。SAND1. から始まるコード全体を貼り付けてください。記録は変わっていません。";
+            return;
+          }
+          var added = mergeState(incoming);
+          save();
+          renderRecord("取り込みました。コレクション " + state.collection.length +
+            " 個（+" + added.addedCollection + "）、工房を開いた日 " + state.days + " 日になっています。");
+        } else if (action === "reset") {
+          showModal(
+            "記録を全部消して、最初からにしますか？<br>ステージ・復習・コレクションが消えます。" +
+            '<button class="danger-btn" id="resetYes">消して最初からにする</button>' +
+            '<button class="sub-btn" id="resetNo">やめておく</button>'
+          );
+          document.getElementById("resetNo").addEventListener("click", closeModal);
+          document.getElementById("resetYes").addEventListener("click", function () {
+            /* 写し（2つ目のキー・IndexedDB）も空で上書きしないと、
+               次に開いたときに消したはずの記録が戻ってきてしまう */
+            userReset = true;
+            state = defaultState();
+            save();
+            idbMirror(JSON.stringify(state));
+            freeSession = null;
+            closeModal();
+            renderHome();
+            toast("記録、消したよ。また作っていこう");
+          });
+        }
+      });
+      document.getElementById("modalRoot").addEventListener("click", function (e) {
+        if (e.target.classList.contains("overlay")) closeModal();
+      });
+
+      renderHome();
+    </script>
+  </body>
+</html>
